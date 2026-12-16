@@ -196,6 +196,33 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .foot-actions button:hover{background:#F7EEE0;color:#8D7E6C}
 .copy{margin-top:8px;font-size:11px;color:#C9BBA8;font-weight:700;letter-spacing:.4px}
 
+/* ---------- backup ---------- */
+.backup{padding:16px;margin-top:12px}
+.bk-head{display:flex;align-items:center;gap:10px}
+.bk-ic{width:46px;height:46px;border-radius:14px;background:#FFF0CC;display:grid;place-items:center;flex:none;box-shadow:0 5px 10px -7px rgba(120,90,60,.5);color:#C99A3B}
+.bk-title{flex:1;min-width:0}
+.bk-title h2{font-size:17px;font-weight:900;letter-spacing:.4px;line-height:1.2}
+.bk-title p{font-size:11.5px;color:#A2937F;font-weight:700;margin-top:3px;line-height:1.5}
+.bk-actions{display:flex;gap:8px;margin-top:12px}
+.bk-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;border-radius:14px;font-size:13.5px;font-weight:800;background:#FFF4D8;color:#A8771A;border:1.5px solid #F3E0B4;transition:.15s}
+.bk-btn:hover{background:#FFEFC6}
+.bk-btn:active{transform:scale(.97)}
+.bk-btn.ghost{background:#F1F7FC;color:#5E87A8;border-color:#DCEAF6}
+.bk-btn.ghost:hover{background:#E8F3FB}
+.bk-stat{margin:11px 0 0;font-size:11px;color:#B3A390;font-weight:700;text-align:center}
+.bk-desc{margin:13px 0 10px;font-size:12.5px;line-height:1.6;font-weight:700;color:#8D7E6C}
+.bk-text{display:block;width:100%;box-sizing:border-box;height:132px;resize:none;border:1.5px solid #EFE2CE;border-radius:14px;background:#FFF9EF;padding:10px 12px;font-size:11.5px;line-height:1.55;font-weight:600;color:#7E6F5C;outline:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow:auto}
+.bk-text:focus{border-color:#E3CFAF}
+.bk-sheet .upd-head{padding-right:34px}
+.bk-x{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:#F7EEE0;color:#A8957C;display:grid;place-items:center}
+.bk-x:active{transform:scale(.94)}
+.bk-btns{display:flex;gap:9px;margin-top:12px}
+.bk-btns .upd-later{flex:none}
+.bk-btns .upd-go{flex:1}
+.bk-btns .upd-go[disabled]{opacity:.5;box-shadow:none}
+.bk-tip{margin:11px 0 0;text-align:center;font-size:11.5px;font-weight:700;color:#B2A18C;line-height:1.5}
+.bk-sheet{position:relative}
+
 /* ---------- update ---------- */
 .upd-row{display:flex;justify-content:center;margin-top:12px}
 .upd-btn{display:inline-flex;align-items:center;gap:7px;background:#FFFCF4;border:1.5px dashed #E6D5BD;border-radius:999px;padding:8px 13px 8px 12px;font-size:12.5px;font-weight:800;color:#8D7E6C;transition:.15s}
@@ -384,6 +411,21 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   <main id="meals"></main>
   <section class="card weight" id="weight" aria-label="体重记录"></section>
 
+  <section class="card backup" id="backup" aria-label="数据备份">
+    <div class="bk-head">
+      <div class="bk-ic"><svg class="ic" width="28" height="28" aria-hidden="true"><use href="#ic-cloud"/></svg></div>
+      <div class="bk-title">
+        <h2>数据备份</h2>
+        <p>换手机或清理浏览器前，记得先备份一下</p>
+      </div>
+    </div>
+    <div class="bk-actions">
+      <button class="bk-btn" data-act="export"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-cloud"/></svg>导出备份</button>
+      <button class="bk-btn ghost" data-act="import"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-refresh"/></svg>导入备份</button>
+    </div>
+    <p class="bk-stat" id="backupStat"></p>
+  </section>
+
   <footer class="foot">
     <div class="tip-card">
       <svg class="ic" width="26" height="26"><use href="#ic-leaf"/></svg>
@@ -393,12 +435,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <button class="upd-btn" id="updBtn" data-act="update" aria-label="检查更新">
         <span class="upd-ic"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-refresh"/></svg></span>
         <span class="upd-label">检查更新</span>
-        <span class="upd-ver">v1.1.0</span>
+        <span class="upd-ver">v1.2.0</span>
       </button>
     </div>
     <div class="foot-actions">
-      <button data-act="export">导出备份</button>
-      <button data-act="import">导入备份</button>
       <button data-act="clear">清空这一天</button>
     </div>
     <p class="copy">好好吃饭 · 记录只保存在这台设备上</p>
@@ -415,7 +455,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
 /* ================= 常量 ================= */
 var LS_KEY = 'haohao-eat-v1';
-var APP_VERSION = '1.1.0';
+var APP_VERSION = '1.2.0';
 var GITHUB_REPO = 'mzyxzj/haohao-eat';
 
 var MEALS = [
@@ -832,11 +872,27 @@ function renderWeight(){
     + form;
 }
 
+function renderBackup(){
+  var el = $('#backupStat');
+  if(!el) return;
+  var days = 0;
+  Object.keys(state.plans || {}).forEach(function(k){
+    var p = state.plans[k];
+    if(p && MEALS.some(function(m){ return p[m.key] && p[m.key].length; })) days++;
+  });
+  var wn = Object.keys(state.weights || {}).length;
+  var parts = [];
+  parts.push(days ? days + ' 天饮食' : '还没有饮食记录');
+  parts.push(wn ? wn + ' 条体重' : '还没有体重');
+  el.textContent = '这台设备里存着：' + parts.join(' · ');
+}
+
 function renderAll(){
   renderDate();
   renderSummary();
   renderMeals();
   renderWeight();
+  renderBackup();
   justLit = [];
   afterRender();
 }
@@ -905,6 +961,7 @@ function saveWeight(){
   state.weights[k] = { kg: Math.round(v * 10) / 10 };
   save();
   renderWeight();
+  renderBackup();
   focusTarget = null;
   toast(existed ? '体重更新啦' : '记下啦，慢慢来就好', 'ic-heart');
 }
@@ -919,6 +976,144 @@ function saveGoal(){
   goalOpen = false;
   renderWeight();
   toast(state.goal != null ? '目标记下啦，慢慢来～' : '目标已经清掉啦', 'ic-leaf');
+}
+
+/* ================= 数据备份 ================= */
+function backupJson(){
+  return JSON.stringify(state, null, 2);
+}
+
+function backupSummary(){
+  var days = 0, items = 0;
+  Object.keys(state.plans || {}).forEach(function(k){
+    var p = state.plans[k];
+    if(!p) return;
+    var n = 0;
+    MEALS.forEach(function(m){ n += (p[m.key] || []).length; });
+    if(n){ days++; items += n; }
+  });
+  var wn = Object.keys(state.weights || {}).length;
+  var txt = days + ' 天饮食（' + items + ' 条） · ' + wn + ' 条体重';
+  if(state.goal != null) txt += ' · 目标 ' + state.goal.toFixed(1) + ' kg';
+  return txt;
+}
+
+function closeBackupSheet(){
+  var m = $('#bkMask');
+  if(!m) return;
+  m.classList.remove('show');
+  setTimeout(function(){ if(m.parentNode) m.parentNode.removeChild(m); }, 240);
+}
+
+function openExportSheet(){
+  closeBackupSheet();
+  var native = isNativeApp();
+  var mask = document.createElement('div');
+  mask.className = 'upd-mask';
+  mask.id = 'bkMask';
+  mask.innerHTML = '<div class="upd-sheet bk-sheet" role="dialog" aria-modal="true" aria-label="导出备份">'
+    + '<button type="button" class="bk-x" data-act="bk-close" aria-label="关闭">' + icon('ic-x', 16) + '</button>'
+    + '<div class="upd-head">'
+    +   '<span class="upd-badge" style="background:#FFF0CC;color:#C99A3B">' + icon('ic-cloud', 22) + '</span>'
+    +   '<div><h3>导出备份</h3><p>' + esc(backupSummary()) + '</p></div>'
+    + '</div>'
+    + '<p class="bk-desc">' + (native ? '把下面这段备份内容复制下来，存到备忘录或微信收藏里，换手机时粘贴回来就能恢复。' : '备份可以存成文件，也可以直接复制文本，换手机或清缓存后都能恢复。') + '</p>'
+    + '<textarea class="bk-text" id="bkOutText" readonly aria-label="备份内容">' + esc(backupJson()) + '</textarea>'
+    + '<div class="bk-btns">'
+    + (native
+        ? '<button type="button" class="upd-go" data-act="bk-copy">' + icon('ic-cloud', 16) + '<span>复制备份内容</span></button>'
+        : '<button type="button" class="upd-later" data-act="bk-copy">复制内容</button>'
+          + '<button type="button" class="upd-go" data-act="bk-download">' + icon('ic-cloud', 16) + '<span>保存为 .json 文件</span></button>')
+    + '</div>'
+    + '<p class="bk-tip">' + (native ? '粘贴到备忘录 / 微信收藏保存，别弄丢了' : '文件默认存到「下载」文件夹') + '</p>'
+    + '</div>';
+  document.body.appendChild(mask);
+  requestAnimationFrame(function(){ mask.classList.add('show'); });
+}
+
+function openImportSheet(){
+  closeBackupSheet();
+  var mask = document.createElement('div');
+  mask.className = 'upd-mask';
+  mask.id = 'bkMask';
+  mask.innerHTML = '<div class="upd-sheet bk-sheet" role="dialog" aria-modal="true" aria-label="导入备份">'
+    + '<button type="button" class="bk-x" data-act="bk-close" aria-label="关闭">' + icon('ic-x', 16) + '</button>'
+    + '<div class="upd-head">'
+    +   '<span class="upd-badge" style="background:#EAF4FB;color:#6E9CC0">' + icon('ic-refresh', 22) + '</span>'
+    +   '<div><h3>导入备份</h3><p>选备份文件，或把备份内容粘贴进来</p></div>'
+    + '</div>'
+    + '<textarea class="bk-text" id="bkInText" placeholder="把备份内容粘贴到这里…" aria-label="粘贴备份内容" style="margin-top:14px;white-space:pre-wrap"></textarea>'
+    + '<div class="bk-btns">'
+    +   '<button type="button" class="upd-later" data-act="bk-pick">选择文件</button>'
+    +   '<button type="button" class="upd-go" data-act="bk-restore">' + icon('ic-check', 16) + '<span>从文本恢复</span></button>'
+    + '</div>'
+    + '<p class="bk-tip">导入会覆盖这台设备上现有的记录</p>'
+    + '</div>';
+  document.body.appendChild(mask);
+  requestAnimationFrame(function(){ mask.classList.add('show'); });
+}
+
+function copyToClipboard(text, ok, fail){
+  function legacy(){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var done = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if(done) ok(); else fail();
+    }catch(e){ fail(); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok, legacy);
+  } else legacy();
+}
+
+function downloadBackupFile(){
+  try{
+    var blob = new Blob([backupJson()], { type:'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '好好吃饭-备份-' + todayKey() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+    toast('备份文件已经存到下载里啦', 'ic-leaf');
+  }catch(err){
+    toast('保存失败了，试试复制内容吧～', 'ic-cloud');
+  }
+}
+
+function applyImport(data){
+  if(!data || typeof data !== 'object' || !data.plans) throw new Error('bad');
+  if(!confirm('导入会覆盖这台设备上现有的记录，确定吗？')) return false;
+  state = {
+    plans: data.plans || {},
+    weights: data.weights || {},
+    goal: (typeof data.goal === 'number') ? data.goal : null
+  };
+  save();
+  currentKey = initKey();
+  closeBackupSheet();
+  renderAll();
+  toast('导入成功，欢迎回来～', 'ic-star');
+  return true;
+}
+
+function restoreFromText(){
+  var ta = $('#bkInText');
+  var txt = ta ? ta.value.trim() : '';
+  if(!txt){ toast('先把备份内容粘贴进来吧～', 'ic-cloud'); return; }
+  try{
+    applyImport(JSON.parse(txt));
+  }catch(err){
+    toast('这段内容好像不是备份呢，再检查一下～', 'ic-cloud');
+  }
 }
 
 /* ================= 版本更新 ================= */
@@ -1119,10 +1314,25 @@ function celebrate(){
 /* ================= 事件 ================= */
 document.addEventListener('click', function(e){
   if(e.target && e.target.id === 'updMask'){ closeUpdateSheet(); return; }
+  if(e.target && e.target.id === 'bkMask'){ closeBackupSheet(); return; }
   var el = e.target.closest ? e.target.closest('[data-act]') : null;
   if(!el) return;
   var act = el.dataset.act;
 
+  if(act === 'bk-close'){ closeBackupSheet(); return; }
+  if(act === 'bk-copy'){
+    var out = $('#bkOutText');
+    copyToClipboard(out ? out.value : backupJson(), function(){
+      toast('备份内容已复制，快去粘贴保存吧～', 'ic-leaf');
+    }, function(){
+      if(out){ out.focus(); out.select(); }
+      toast('复制没成功，长按文本框全选复制吧～', 'ic-cloud');
+    });
+    return;
+  }
+  if(act === 'bk-download'){ downloadBackupFile(); return; }
+  if(act === 'bk-pick'){ var bfi = $('#fileInput'); if(bfi) bfi.click(); return; }
+  if(act === 'bk-restore'){ restoreFromText(); return; }
   if(act === 'update'){ checkUpdate(); return; }
   if(act === 'upd-close'){ closeUpdateSheet(); return; }
   if(act === 'upd-go'){
@@ -1255,27 +1465,8 @@ document.addEventListener('click', function(e){
     return;
   }
 
-  if(act === 'export'){
-    try{
-      var blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = '好好吃饭-备份-' + todayKey() + '.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
-      toast('备份已经存到下载里啦', 'ic-leaf');
-    }catch(err){
-      toast('导出失败，换个浏览器试试～', 'ic-cloud');
-    }
-    return;
-  }
-  if(act === 'import'){
-    var fi = $('#fileInput');
-    if(fi) fi.click();
-    return;
-  }
+  if(act === 'export'){ openExportSheet(); return; }
+  if(act === 'import'){ openImportSheet(); return; }
   if(act === 'clear'){
     var cp = planOf(currentKey);
     var cnt = 0;
@@ -1333,19 +1524,7 @@ if(fileInput){
     var reader = new FileReader();
     reader.onload = function(){
       try{
-        var data = JSON.parse(reader.result);
-        if(!data || typeof data !== 'object' || !data.plans) throw new Error('bad');
-        if(confirm('导入会覆盖这台设备上现有的记录，确定吗？')){
-          state = {
-            plans: data.plans || {},
-            weights: data.weights || {},
-            goal: (typeof data.goal === 'number') ? data.goal : null
-          };
-          save();
-          currentKey = initKey();
-          renderAll();
-          toast('导入成功，欢迎回来～', 'ic-star');
-        }
+        applyImport(JSON.parse(reader.result));
       }catch(err){
         toast('这个文件好像不是备份文件呢', 'ic-cloud');
       }
