@@ -1,0 +1,60 @@
+# 好好吃饭 · 饮食规划
+
+> 规划明天的早餐、午餐、晚餐和零食；第二天吃完勾选「完美完成」，没完成记一句原因；顺便记记体重。
+
+一个奶油手账风的小应用：单文件网页（HTML/CSS/JS 全部内联，离线可用），同时打包成 Android App（Capacitor），并提供 PWA 版本可安装到安卓主屏。
+
+## 三种用法
+
+| 方式 | 说明 |
+| --- | --- |
+| **网页版** | 打开 GitHub Pages 链接即可：`https://<你的用户名>.github.io/haohao-eat/` |
+| **安装到安卓主屏（PWA）** | 用 Chrome 打开网页版 → 右上角菜单 →「安装应用 / 添加到主屏幕」，桌面会出现图标，独立窗口、离线可用 |
+| **安卓 APK** | 在 [Releases](../../releases) 或 Actions 的 `haohao-eat-apk` 产物里下载 APK，允许「安装未知来源应用」后安装（Android 7.0+） |
+
+## 功能
+
+- **规划四餐**：早餐 / 午餐 / 晚餐 / 零食四张卡片，可打字添加，也可点常吃推荐一键加入，每餐可加多条
+- **完美完成**：点左侧圆圈即完成；点「没完成」展开原因输入（附「太忙了 / 不饿 / 临时换餐…」快捷原因）
+- **进度**：顶部显示 `已完成/总数`、进度条、四枚餐次印章（整餐做完点亮），全部完成落彩带
+- **体重记录**：记录日期 + 体重，自动算较上次差值，画出最近 14 次趋势曲线，可设目标体重
+- **鼓励小可爱**：手绘风煎蛋、饭团、小碗、草莓、体重秤图标；每完成一条随机弹鼓励语；连续多天全部完成显示连续天数
+- **默认停在明天**：晚上规划明天；如果今天已有计划，则打开时默认显示今天，方便对照勾选
+- **数据本地保存**：浏览器 localStorage，不上传服务器；页脚可导出 / 导入 JSON 备份
+
+## 目录结构
+
+```
+www/                    网页版（也是 Capacitor 的 webDir）
+  index.html            应用本体（单文件，含内联字体与图标）
+  manifest.webmanifest  PWA 清单
+  sw.js                 Service Worker（离线缓存）
+  icons/                PWA 图标
+android/                Capacitor 生成的 Android 原生工程（appId: com.haohaoeat.app）
+design/                 图标源文件（SVG）与导出的大图
+.github/workflows/
+  build-apk.yml         推送 main / 打 v* 标签时自动构建 APK
+  pages.yml             推送 main 时把 www/ 部署到 GitHub Pages
+capacitor.config.json
+package.json
+```
+
+## 开发
+
+```bash
+npm install
+npm run serve      # 本地预览网页版：http://localhost:8080
+npm run sync       # 把 www/ 同步进 android 工程
+```
+
+改完 `www/` 里的页面后 `git push`，Actions 会自动：部署 Pages + 生成新的 APK 产物。
+打一个 `v1.0.0` 这样的 tag，会把 APK 发布到 Releases。
+
+## 界面预览
+
+![好好吃饭 预览](design/preview.png)
+
+## 说明
+
+- 数据只存在当前设备（浏览器 localStorage / App 本地存储）里，换设备请用「导出备份 / 导入备份」。
+- APK 为 debug 签名，适合自用；如需上架应用商店请自行配置正式签名。

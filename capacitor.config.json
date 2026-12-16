@@ -1,0 +1,17 @@
+{
+  "appId": "com.haohaoeat.app",
+  "appName": "好好吃饭",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#FFF8EE",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "LIGHT",
+      "hidden": false
+    }
+  }
+}
