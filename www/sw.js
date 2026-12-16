@@ -1,5 +1,5 @@
 /* 好好吃饭 · 离线缓存 */
-var CACHE = 'haohao-eat-v1';
+var CACHE = 'haohao-eat-v2';
 var CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
@@ -22,6 +22,9 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
+
+  // version.json 永远走网络，避免读到旧版本号
+  if (req.url.indexOf('version.json') !== -1) return;
 
   // 页面导航：网络优先，离线时用缓存兜底
   if (req.mode === 'navigate') {

@@ -21,12 +21,14 @@
 - **鼓励小可爱**：手绘风煎蛋、饭团、小碗、草莓、体重秤图标；每完成一条随机弹鼓励语；连续多天全部完成显示连续天数
 - **默认停在明天**：晚上规划明天；如果今天已有计划，则打开时默认显示今天，方便对照勾选
 - **数据本地保存**：浏览器 localStorage，不上传服务器；页脚可导出 / 导入 JSON 备份
+- **检查更新**：页脚有「检查更新」按钮。网页版 / PWA 会对比线上的 `version.json`，有新版本自动清缓存并刷新；安卓 App 会查询 GitHub 最新的 Release，发现新版本时弹出更新说明，点「下载更新」直接从 GitHub 下载 APK 安装（数据不会丢）
 
 ## 目录结构
 
 ```
 www/                    网页版（也是 Capacitor 的 webDir）
   index.html            应用本体（单文件，含内联字体与图标）
+  version.json          线上版本号（「检查更新」用它判断有没有新版）
   manifest.webmanifest  PWA 清单
   sw.js                 Service Worker（离线缓存）
   icons/                PWA 图标
@@ -49,6 +51,16 @@ npm run sync       # 把 www/ 同步进 android 工程
 
 改完 `www/` 里的页面后 `git push`，Actions 会自动：部署 Pages + 生成新的 APK 产物。
 打一个 `v1.0.0` 这样的 tag，会把 APK 发布到 Releases。
+
+### 发版（应用内更新依赖它）
+
+三处版本号要保持一致：
+
+1. `www/index.html` 里的 `APP_VERSION` 与页脚按钮上的 `v1.x.x`
+2. `www/version.json` 的 `"version"`（网页版据此判断是否有新版）
+3. `package.json` 的 `version`、`android/app/build.gradle` 的 `versionName` / `versionCode`
+
+然后提交、打 tag（如 `v1.1.0`）并推送，等 Actions 构建完成，Release 里的 APK 就是新版本。
 
 ## 界面预览
 

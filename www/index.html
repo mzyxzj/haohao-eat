@@ -196,6 +196,36 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .foot-actions button:hover{background:#F7EEE0;color:#8D7E6C}
 .copy{margin-top:8px;font-size:11px;color:#C9BBA8;font-weight:700;letter-spacing:.4px}
 
+/* ---------- update ---------- */
+.upd-row{display:flex;justify-content:center;margin-top:12px}
+.upd-btn{display:inline-flex;align-items:center;gap:7px;background:#FFFCF4;border:1.5px dashed #E6D5BD;border-radius:999px;padding:8px 13px 8px 12px;font-size:12.5px;font-weight:800;color:#8D7E6C;transition:.15s}
+.upd-btn:hover{background:#FFF6E6;border-color:#DCC8AC}
+.upd-btn:active{transform:scale(.97)}
+.upd-btn:disabled{opacity:.72}
+.upd-btn .upd-ic{display:grid;place-items:center;color:#B9A68C}
+.upd-btn .upd-ic .ic{display:block}
+.upd-btn.checking .upd-ic .ic{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.upd-ver{font-size:11px;font-weight:800;color:#A8957C;background:#F5EADA;border-radius:999px;padding:2px 7px;letter-spacing:.2px}
+.upd-mask{position:fixed;inset:0;background:rgba(74,64,56,.34);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:flex;align-items:flex-end;justify-content:center;z-index:97;opacity:0;transition:opacity .2s}
+.upd-mask.show{opacity:1}
+.upd-sheet{width:100%;max-width:430px;background:#FFFDF6;border-radius:24px 24px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom, 0px));box-shadow:0 -14px 40px -20px rgba(74,64,56,.5);transform:translateY(26px);transition:transform .24s cubic-bezier(.2,.8,.3,1);box-sizing:border-box}
+.upd-mask.show .upd-sheet{transform:none}
+.upd-head{display:flex;align-items:center;gap:12px}
+.upd-badge{width:46px;height:46px;border-radius:16px;background:#FFF0CC;color:#E0A233;display:grid;place-items:center;flex:none}
+.upd-head h3{margin:0;font-size:17px;font-weight:900;color:#5B4A3A}
+.upd-head p{margin:3px 0 0;font-size:12px;font-weight:700;color:#A8957C}
+.upd-notes{margin:15px 0 16px;background:#FFF7E9;border:1.5px solid #F2E6D2;border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.65;font-weight:600;color:#7E6F5C;white-space:pre-wrap;max-height:190px;overflow:auto;word-break:break-word;text-align:left}
+.upd-actions{display:flex;gap:9px}
+.upd-later{flex:none;padding:12px 16px;border-radius:15px;font-size:13.5px;font-weight:800;color:#A8957C;background:#F7EEE0}
+.upd-go{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 14px;border-radius:15px;background:var(--green);color:#fff;font-size:14px;font-weight:900;text-decoration:none;box-shadow:0 10px 18px -12px rgba(76,150,90,.7)}
+.upd-go:active{transform:scale(.98)}
+.upd-tip{margin:11px 0 0;text-align:center;font-size:11.5px;font-weight:700;color:#B2A18C}
+@media (min-width:600px){
+  .upd-mask{align-items:center}
+  .upd-sheet{border-radius:24px;max-width:380px;padding-bottom:20px}
+}
+
 /* ---------- toast & confetti ---------- */
 #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom, 0px));transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#4A4038;color:#FFFBF3;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:7px;box-shadow:0 16px 32px -14px rgba(74,64,56,.65);transition:opacity .25s,transform .25s;z-index:99;max-width:88vw;width:max-content;text-align:left}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -311,6 +341,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
   <symbol id="ic-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-refresh" viewBox="0 0 24 24">
+    <path d="M20 12a8 8 0 1 1-2.6-5.9" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M20 4.6V9h-4.4" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
 </svg>
 
 <div class="status-scrim" aria-hidden="true"></div>
@@ -355,6 +389,13 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <svg class="ic" width="26" height="26"><use href="#ic-leaf"/></svg>
       <p id="tipText"></p>
     </div>
+    <div class="upd-row">
+      <button class="upd-btn" id="updBtn" data-act="update" aria-label="检查更新">
+        <span class="upd-ic"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-refresh"/></svg></span>
+        <span class="upd-label">检查更新</span>
+        <span class="upd-ver">v1.1.0</span>
+      </button>
+    </div>
     <div class="foot-actions">
       <button data-act="export">导出备份</button>
       <button data-act="import">导入备份</button>
@@ -374,6 +415,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
 /* ================= 常量 ================= */
 var LS_KEY = 'haohao-eat-v1';
+var APP_VERSION = '1.1.0';
+var GITHUB_REPO = 'mzyxzj/haohao-eat';
 
 var MEALS = [
   { key:'breakfast', name:'早餐', icon:'ic-egg', time:'早上 7:00', accent:'#FFD36B', soft:'#FFF4D8', deep:'#B07C16',
@@ -878,6 +921,171 @@ function saveGoal(){
   toast(state.goal != null ? '目标记下啦，慢慢来～' : '目标已经清掉啦', 'ic-leaf');
 }
 
+/* ================= 版本更新 ================= */
+var updBusy = false;
+
+function isNativeApp(){
+  return !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+}
+
+function verParts(v){
+  var m = String(v || '').replace(/^v/i, '').trim().split(/[.\-+]/);
+  var out = [];
+  for(var i = 0; i < 3; i++){
+    var n = parseInt(m[i], 10);
+    out.push(isNaN(n) ? 0 : n);
+  }
+  return out;
+}
+function cmpVer(a, b){
+  var pa = verParts(a), pb = verParts(b);
+  for(var i = 0; i < 3; i++){
+    if(pa[i] !== pb[i]) return pa[i] > pb[i] ? 1 : -1;
+  }
+  return 0;
+}
+
+function setUpdBusy(busy){
+  var btn = $('#updBtn');
+  if(!btn) return;
+  btn.disabled = busy;
+  btn.classList.toggle('checking', busy);
+  var label = btn.querySelector('.upd-label');
+  if(label) label.textContent = busy ? '检查中…' : '检查更新';
+}
+
+function purgeWebCache(){
+  var jobs = [];
+  try{
+    if('caches' in window){
+      jobs.push(caches.keys().then(function(keys){
+        return Promise.all(keys.map(function(k){ return caches.delete(k); }));
+      }));
+    }
+    if('serviceWorker' in navigator){
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
+        return Promise.all(regs.map(function(r){ return r.unregister(); }));
+      }));
+    }
+  }catch(e){}
+  return Promise.all(jobs.map(function(p){ return p.catch(function(){}); }));
+}
+
+function checkUpdate(){
+  if(updBusy) return;
+  updBusy = true;
+  setUpdBusy(true);
+  var finish = function(){
+    updBusy = false;
+    setUpdBusy(false);
+  };
+  if(isNativeApp()) checkNativeRelease(finish);
+  else checkWebVersion(finish);
+}
+
+/* 网页版 / PWA：向线上要 version.json，比当前新就清缓存刷新 */
+function checkWebVersion(finish){
+  fetch('./version.json?_=' + Date.now(), { cache:'no-store' })
+    .then(function(r){
+      if(!r.ok) throw new Error('bad');
+      return r.json();
+    })
+    .then(function(info){
+      var latest = (info && info.version) ? String(info.version) : APP_VERSION;
+      if(cmpVer(latest, APP_VERSION) > 0){
+        try{ sessionStorage.setItem('haohao-updated', latest); }catch(e){}
+        toast('发现新版本 v' + latest + '，正在更新…', 'ic-sparkle');
+        purgeWebCache().then(function(){
+          setTimeout(function(){
+            location.replace(location.pathname + '?v=' + encodeURIComponent(latest));
+          }, 700);
+        });
+        return;
+      }
+      finish();
+      toast('已经是最新版本 v' + APP_VERSION + ' 啦～', 'ic-star');
+    })
+    .catch(function(){
+      finish();
+      toast('检查更新失败，网络好像开了个小差～', 'ic-cloud');
+    });
+}
+
+/* 安卓 App：问 GitHub 最新的 Release，有新版就给出安装包 */
+function checkNativeRelease(finish){
+  var url = 'https://api.github.com/repos/' + GITHUB_REPO + '/releases/latest';
+  fetch(url, { headers:{ 'Accept':'application/vnd.github+json' }, cache:'no-store' })
+    .then(function(r){
+      if(r.status === 404) return null;
+      if(!r.ok) throw new Error('bad');
+      return r.json();
+    })
+    .then(function(rel){
+      finish();
+      if(!rel || !rel.tag_name){
+        toast('还没有发布新版本，现在是 v' + APP_VERSION, 'ic-star');
+        return;
+      }
+      var latest = String(rel.tag_name).replace(/^v/i, '');
+      if(cmpVer(latest, APP_VERSION) <= 0){
+        toast('已经是最新版本 v' + APP_VERSION + ' 啦～', 'ic-star');
+        return;
+      }
+      var apk = null;
+      (rel.assets || []).forEach(function(a){
+        if(!apk && /\.apk$/i.test(a.name || '')) apk = a;
+      });
+      if(!apk){
+        toast('新版本 v' + latest + ' 还没有安装包，稍后再试～', 'ic-cloud');
+        return;
+      }
+      openUpdateSheet(latest, rel, apk);
+    })
+    .catch(function(){
+      finish();
+      toast('检查更新失败，网络好像开了个小差～', 'ic-cloud');
+    });
+}
+
+function cleanNotes(txt){
+  var r = String(txt || '').replace(/\r/g, '');
+  r = r.replace(/^#{1,6}\s*/gm, '').replace(/\*\*/g, '').replace(/`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  r = r.replace(/\n{3,}/g, '\n\n').trim();
+  return r || '修了一些小问题，让好好吃饭更顺手～';
+}
+
+function openUpdateSheet(latest, rel, apk){
+  closeUpdateSheet();
+  var notes = cleanNotes(rel.body);
+  var size = apk.size ? ' · ' + (apk.size / 1048576).toFixed(1) + ' MB' : '';
+  var mask = document.createElement('div');
+  mask.className = 'upd-mask';
+  mask.id = 'updMask';
+  mask.innerHTML = '<div class="upd-sheet" role="dialog" aria-modal="true" aria-label="发现新版本">'
+    + '<div class="upd-head">'
+    +   '<span class="upd-badge">' + icon('ic-sparkle', 22) + '</span>'
+    +   '<div><h3>发现新版本 v' + esc(latest) + '</h3>'
+    +   '<p>现在是 v' + esc(APP_VERSION) + '，更新一下尝尝鲜～</p></div>'
+    + '</div>'
+    + '<div class="upd-notes">' + esc(notes) + '</div>'
+    + '<div class="upd-actions">'
+    +   '<button type="button" class="upd-later" data-act="upd-close">稍后再说</button>'
+    +   '<a class="upd-go" href="' + esc(apk.browser_download_url) + '" target="_blank" rel="noopener" data-act="upd-go">'
+    +     icon('ic-refresh', 16) + '<span>下载更新' + esc(size) + '</span></a>'
+    + '</div>'
+    + '<p class="upd-tip">下载完成后点安装即可，原来的记录都不会丢</p>'
+    + '</div>';
+  document.body.appendChild(mask);
+  requestAnimationFrame(function(){ mask.classList.add('show'); });
+}
+
+function closeUpdateSheet(){
+  var m = $('#updMask');
+  if(!m) return;
+  m.classList.remove('show');
+  setTimeout(function(){ if(m.parentNode) m.parentNode.removeChild(m); }, 240);
+}
+
 /* ================= 提示 & 彩带 ================= */
 var toastTimer = null;
 function toast(msg, iconName){
@@ -910,9 +1118,18 @@ function celebrate(){
 
 /* ================= 事件 ================= */
 document.addEventListener('click', function(e){
+  if(e.target && e.target.id === 'updMask'){ closeUpdateSheet(); return; }
   var el = e.target.closest ? e.target.closest('[data-act]') : null;
   if(!el) return;
   var act = el.dataset.act;
+
+  if(act === 'update'){ checkUpdate(); return; }
+  if(act === 'upd-close'){ closeUpdateSheet(); return; }
+  if(act === 'upd-go'){
+    toast('开始下载啦，装好就是新版本～', 'ic-star');
+    setTimeout(closeUpdateSheet, 500);
+    return;
+  }
 
   if(act === 'prev'){ go(shiftKey(currentKey, -1)); return; }
   if(act === 'next'){ go(shiftKey(currentKey, 1)); return; }
@@ -1144,6 +1361,18 @@ if(fileInput){
   var idx = (now.getMonth() * 31 + now.getDate()) % TIPS.length;
   var el = $('#tipText');
   if(el) el.textContent = TIPS[idx];
+})();
+
+/* 更新完成后的问候 */
+(function(){
+  var up = null;
+  try{ up = sessionStorage.getItem('haohao-updated'); if(up) sessionStorage.removeItem('haohao-updated'); }catch(e){}
+  if(up){
+    setTimeout(function(){ toast('已经更新到 v' + up + ' 啦，继续好好吃饭～', 'ic-sparkle'); }, 600);
+  }
+  if(location.search && /[?&]v=/.test(location.search) && window.history && history.replaceState){
+    try{ history.replaceState(null, '', location.pathname + location.hash); }catch(e){}
+  }
 })();
 
 /* 启动 */
