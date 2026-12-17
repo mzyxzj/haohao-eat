@@ -133,8 +133,13 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .empty{padding:16px 6px 10px;text-align:center}
 .empty p{font-size:13px;color:#AFA08E;margin-bottom:11px;font-weight:700}
 .hints{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.chip{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:#FBF5EA;border:1px solid #EFE3D1;color:#8D7E6C;transition:.15s}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:6px 10px 6px 11px;border-radius:999px;background:#FBF5EA;border:1px solid #EFE3D1;color:#8D7E6C;transition:.15s}
 .chip:hover{background:#fff;border-color:var(--accent);color:var(--deep);transform:translateY(-1px)}
+.chip-n{font-size:10.5px;font-weight:800;line-height:1.5;color:#B3A390;background:#F1E5D2;border-radius:999px;padding:0 6px}
+.chip:hover .chip-n{background:var(--soft);color:var(--deep)}
+.hint-cap{font-size:11px;font-weight:700;color:#B5A590;margin-top:10px;text-align:left}
+.add-wrap .hint-cap + .hints{justify-content:flex-start;margin-top:6px}
+.hint-empty{font-size:11.5px;font-weight:700;color:#C2B3A0;margin-top:9px;text-align:left;padding:0 2px}
 .add-wrap{display:none;padding:10px 4px 4px}
 .add-wrap.open{display:block}
 .add-row{display:flex;gap:8px}
@@ -435,7 +440,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <button class="upd-btn" id="updBtn" data-act="update" aria-label="检查更新">
         <span class="upd-ic"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-refresh"/></svg></span>
         <span class="upd-label">检查更新</span>
-        <span class="upd-ver">v1.2.0</span>
+        <span class="upd-ver">v1.3.0</span>
       </button>
     </div>
     <div class="foot-actions">
@@ -455,18 +460,18 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
 /* ================= 常量 ================= */
 var LS_KEY = 'haohao-eat-v1';
-var APP_VERSION = '1.2.0';
+var APP_VERSION = '1.3.0';
 var GITHUB_REPO = 'mzyxzj/haohao-eat';
 
 var MEALS = [
   { key:'breakfast', name:'早餐', icon:'ic-egg', time:'早上 7:00', accent:'#FFD36B', soft:'#FFF4D8', deep:'#B07C16',
-    hints:['水煮蛋','牛奶','燕麦','全麦面包','豆浆','小笼包'], ph:'比如：鸡蛋 + 牛奶' },
+    ph:'比如：鸡蛋 + 牛奶' },
   { key:'lunch', name:'午餐', icon:'ic-riceball', time:'中午 12:00', accent:'#8CC98F', soft:'#E8F4E5', deep:'#3F8550',
-    hints:['杂粮饭','鸡胸肉','西兰花','番茄炒蛋','牛肉面','蔬菜沙拉'], ph:'比如：杂粮饭 + 鸡胸肉' },
+    ph:'比如：杂粮饭 + 鸡胸肉' },
   { key:'dinner', name:'晚餐', icon:'ic-bowl', time:'晚上 18:30', accent:'#A9A5E0', soft:'#EEECFB', deep:'#5C56B5',
-    hints:['小米粥','清蒸鱼','炒青菜','豆腐','红薯','蔬菜汤'], ph:'比如：小米粥 + 清炒时蔬' },
+    ph:'比如：小米粥 + 清炒时蔬' },
   { key:'snack', name:'零食', icon:'ic-strawberry', time:'嘴馋的时候', accent:'#FF9E8C', soft:'#FFEAE4', deep:'#D0624C',
-    hints:['草莓','坚果','酸奶','苹果','黑巧克力','苏打饼干'], ph:'比如：一小把坚果' }
+    ph:'比如：一小把坚果' }
 ];
 
 var CHEERS = [
@@ -709,6 +714,38 @@ function itemHTML(it){
     + '</div>';
 }
 
+/* 常吃预设：完全来自历史记录 —— 只统计「完美完成」的条目，按吃过的次数排序 */
+var HINT_LIMIT = 10;
+function mealHints(slot){
+  var count = {}, last = {};
+  Object.keys(state.plans || {}).forEach(function(dk){
+    var p = state.plans[dk];
+    if(!p) return;
+    (p[slot] || []).forEach(function(it){
+      if(!it || it.status !== 'done') return;
+      var t = String(it.text || '').trim();
+      if(!t) return;
+      count[t] = (count[t] || 0) + 1;
+      if(!last[t] || dk > last[t]) last[t] = dk;
+    });
+  });
+  return Object.keys(count).map(function(t){
+    return { text: t, n: count[t], last: last[t] || '' };
+  }).sort(function(a, b){
+    return (b.n - a.n)
+      || (a.last < b.last ? 1 : a.last > b.last ? -1 : 0)
+      || (a.text < b.text ? -1 : 1);
+  }).slice(0, HINT_LIMIT);
+}
+
+function hintChips(slot){
+  return mealHints(slot).map(function(h){
+    return '<button class="chip" data-act="hint" data-slot="'+slot+'" data-text="'+esc(h.text)+'">'
+      + '<span class="chip-t">'+esc(h.text)+'</span>'
+      + '<span class="chip-n">'+h.n+' 次</span></button>';
+  }).join('');
+}
+
 function renderMeals(){
   var p = planOf(currentKey) || blankPlan();
 
@@ -718,21 +755,26 @@ function renderMeals(){
     var meta = arr.length ? (m.time + ' · 已完成 ' + done + '/' + arr.length) : (m.time + ' · 还没计划');
 
     var open = addOpen.has(m.key);
+    var hints = mealHints(m.key);
+    var hasHints = hints.length > 0;
+    var chips = hintChips(m.key);
+
     var body;
     if(arr.length){
       body = arr.map(itemHTML).join('');
     } else if(open){
-      body = '<div class="empty" style="padding:13px 6px 2px"><p>还没想好'+m.name+'吃什么？写下来，或点下面的～</p></div>';
-    } else {
+      body = '<div class="empty" style="padding:13px 6px 2px"><p>还没想好'+m.name+'吃什么？'
+        + (hasHints ? '写下来，或点下面的～' : '写一句吧～') + '</p></div>';
+    } else if(hasHints){
       body = '<div class="empty"><p>还没想好'+m.name+'吃什么？点一个常吃的～</p>'
-        + '<div class="hints">' + m.hints.map(function(h){
-            return '<button class="chip" data-act="hint" data-slot="'+m.key+'" data-text="'+esc(h)+'">'+esc(h)+'</button>';
-          }).join('') + '</div></div>';
+        + '<div class="hints">' + chips + '</div></div>';
+    } else {
+      body = '<div class="empty"><p>还没想好'+m.name+'吃什么？写一句吧～</p></div>';
     }
 
-    var list = m.hints.map(function(h){
-      return '<button class="chip" data-act="hint" data-slot="'+m.key+'" data-text="'+esc(h)+'">'+esc(h)+'</button>';
-    }).join('');
+    var list = hasHints
+      ? '<div class="hint-cap">常吃的 · 数字是吃过的次数</div><div class="hints">' + chips + '</div>'
+      : '<p class="hint-empty">吃过并打勾的食物，会按次数出现在这里</p>';
 
     return '<section class="card meal" style="--accent:'+m.accent+';--soft:'+m.soft+';--deep:'+m.deep+'">'
       + '<div class="meal-head">'
@@ -746,7 +788,7 @@ function renderMeals(){
           + '<input class="add-input" data-slot="'+m.key+'" maxlength="24" placeholder="'+esc(m.ph)+'" value="'+esc(addDraft[m.key] || '')+'" aria-label="添加'+m.name+'">'
           + '<button class="add-go" data-act="add-go" data-slot="'+m.key+'">加入</button>'
         + '</div>'
-        + '<div class="hints">'+list+'</div>'
+        + list
       + '</div>'
       + '</section>';
   }).join('');
