@@ -252,6 +252,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .upd-later{flex:none;padding:12px 16px;border-radius:15px;font-size:13.5px;font-weight:800;color:#A8957C;background:#F7EEE0}
 .upd-go{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 14px;border-radius:15px;background:var(--green);color:#fff;font-size:14px;font-weight:900;text-decoration:none;box-shadow:0 10px 18px -12px rgba(76,150,90,.7)}
 .upd-go:active{transform:scale(.98)}
+.upd-go[disabled]{opacity:.72}
+.upd-bar{display:none;height:8px;border-radius:999px;background:#F1E4D2;overflow:hidden;margin:0 0 12px}
+.upd-bar.show{display:block}
+.upd-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#9AD3A0,#5FAE6C);transition:width .25s ease}
 .upd-tip{margin:11px 0 0;text-align:center;font-size:11.5px;font-weight:700;color:#B2A18C}
 @media (min-width:600px){
   .upd-mask{align-items:center}
@@ -440,7 +444,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <button class="upd-btn" id="updBtn" data-act="update" aria-label="检查更新">
         <span class="upd-ic"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-refresh"/></svg></span>
         <span class="upd-label">检查更新</span>
-        <span class="upd-ver">v1.3.0</span>
+        <span class="upd-ver">v1.4.0</span>
       </button>
     </div>
     <div class="foot-actions">
@@ -460,7 +464,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
 /* ================= 常量 ================= */
 var LS_KEY = 'haohao-eat-v1';
-var APP_VERSION = '1.3.0';
+var APP_VERSION = '1.4.0';
 var GITHUB_REPO = 'mzyxzj/haohao-eat';
 
 var MEALS = [
@@ -1291,13 +1295,62 @@ function cleanNotes(txt){
   return r || '修了一些小问题，让好好吃饭更顺手～';
 }
 
+var updCtx = null;      // 当前更新会话
+var updListener = null; // 原生下载进度监听
+var apkPlugin = null;
+
+/* 安卓原生下载安装插件（见 ApkUpdaterPlugin.java） */
+function getApkPlugin(){
+  if(!isNativeApp() || !window.Capacitor) return null;
+  if(!apkPlugin){
+    try{
+      apkPlugin = (typeof Capacitor.registerPlugin === 'function')
+        ? Capacitor.registerPlugin('ApkUpdater')
+        : (Capacitor.Plugins && Capacitor.Plugins.ApkUpdater);
+    }catch(e){ apkPlugin = null; }
+  }
+  return apkPlugin || null;
+}
+
+function setUpdUI(text, iconName){
+  var btn = $('#updGo');
+  if(!btn) return;
+  btn.disabled = false;
+  if(iconName) btn.innerHTML = icon(iconName, 16) + '<span>' + esc(text) + '</span>';
+  else btn.textContent = text;
+}
+
+function setUpdProgress(pct){
+  var bar = $('#updBar');
+  var fill = $('#updBarFill');
+  if(!bar || !fill) return;
+  if(pct === null || pct < 0){ bar.classList.remove('show'); return; }
+  bar.classList.add('show');
+  fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+}
+
 function openUpdateSheet(latest, rel, apk){
-  closeUpdateSheet();
+  closeUpdateSheet(true);
   var notes = cleanNotes(rel.body);
   var size = apk.size ? ' · ' + (apk.size / 1048576).toFixed(1) + ' MB' : '';
+  var native = isNativeApp();
+  updCtx = {
+    latest: latest,
+    url: apk.browser_download_url,
+    path: '',
+    busy: false,
+    downloading: false,
+    needPerm: false,
+    onProgress: null
+  };
   var mask = document.createElement('div');
   mask.className = 'upd-mask';
   mask.id = 'updMask';
+  var goHtml = native
+    ? '<button type="button" class="upd-go" id="updGo" data-act="upd-go">'
+      + icon('ic-refresh', 16) + '<span>立即下载更新' + esc(size) + '</span></button>'
+    : '<a class="upd-go" href="' + esc(apk.browser_download_url) + '" target="_blank" rel="noopener" data-act="upd-go">'
+      + icon('ic-refresh', 16) + '<span>下载更新' + esc(size) + '</span></a>';
   mask.innerHTML = '<div class="upd-sheet" role="dialog" aria-modal="true" aria-label="发现新版本">'
     + '<div class="upd-head">'
     +   '<span class="upd-badge">' + icon('ic-sparkle', 22) + '</span>'
@@ -1305,23 +1358,142 @@ function openUpdateSheet(latest, rel, apk){
     +   '<p>现在是 v' + esc(APP_VERSION) + '，更新一下尝尝鲜～</p></div>'
     + '</div>'
     + '<div class="upd-notes">' + esc(notes) + '</div>'
+    + '<div class="upd-bar" id="updBar"><i id="updBarFill"></i></div>'
     + '<div class="upd-actions">'
     +   '<button type="button" class="upd-later" data-act="upd-close">稍后再说</button>'
-    +   '<a class="upd-go" href="' + esc(apk.browser_download_url) + '" target="_blank" rel="noopener" data-act="upd-go">'
-    +     icon('ic-refresh', 16) + '<span>下载更新' + esc(size) + '</span></a>'
+    +   goHtml
     + '</div>'
-    + '<p class="upd-tip">下载完成后点安装即可，原来的记录都不会丢</p>'
+    + '<p class="upd-tip">' + (native ? '在应用内下载并安装，原来的记录都不会丢' : '下载完成后点安装即可，原来的记录都不会丢') + '</p>'
     + '</div>';
   document.body.appendChild(mask);
   requestAnimationFrame(function(){ mask.classList.add('show'); });
+
+  // 原生端：如果这个版本之前已经下载过，按钮直接变成「立即安装」
+  if(native){
+    var plg = getApkPlugin();
+    if(plg && typeof plg.getDownloaded === 'function'){
+      plg.getDownloaded({ version: latest }).then(function(res){
+        if(!updCtx || updCtx.latest !== latest || updCtx.path) return;
+        if(res && res.path){
+          updCtx.path = res.path;
+          setUpdProgress(100);
+          setUpdUI('立即安装', 'ic-check');
+        }
+      }).catch(function(){});
+    }
+  }
 }
 
-function closeUpdateSheet(){
+function closeUpdateSheet(force){
+  if(!force && updCtx && updCtx.downloading){
+    toast('正在下载，马上就好～', 'ic-leaf');
+    return;
+  }
+  updCtx = null;
   var m = $('#updMask');
   if(!m) return;
   m.classList.remove('show');
   setTimeout(function(){ if(m.parentNode) m.parentNode.removeChild(m); }, 240);
 }
+
+/* 原生端：应用内下载 APK，完成后调起系统安装 */
+function startNativeUpdate(){
+  var plg = getApkPlugin();
+  if(!updCtx) return;
+  if(!plg){
+    toast('当前版本不支持应用内更新，请到网页下载～', 'ic-cloud');
+    return;
+  }
+  if(updCtx.busy) return;
+
+  // 已经下载好，直接安装
+  if(updCtx.path){ tryInstallApk(false); return; }
+
+  var latest = updCtx.latest;
+  if(!updListener){
+    try{
+      updListener = plg.addListener('downloadProgress', function(data){
+        if(updCtx && typeof updCtx.onProgress === 'function') updCtx.onProgress(data);
+      });
+    }catch(e){}
+  }
+
+  updCtx.busy = true;
+  updCtx.downloading = true;
+  updCtx.onProgress = function(data){
+    if(!updCtx || updCtx.latest !== latest) return;
+    var pct = Math.max(0, Math.min(100, parseInt(data && data.percent, 10) || 0));
+    setUpdUI('正在下载 ' + pct + '%', 'ic-refresh');
+    setUpdProgress(pct);
+  };
+  setUpdUI('正在下载 0%', 'ic-refresh');
+  setUpdProgress(0);
+
+  plg.download({ url: updCtx.url, version: latest }).then(function(res){
+    if(!updCtx || updCtx.latest !== latest) return;
+    updCtx.busy = false;
+    updCtx.downloading = false;
+    updCtx.onProgress = null;
+    updCtx.path = (res && res.path) ? res.path : '';
+    if(!updCtx.path){
+      setUpdProgress(-1);
+      setUpdUI('重新下载', 'ic-refresh');
+      toast('保存安装包失败，再试一次吧～', 'ic-cloud');
+      return;
+    }
+    setUpdProgress(100);
+    setUpdUI('立即安装', 'ic-check');
+    tryInstallApk(false);
+  }, function(err){
+    if(!updCtx || updCtx.latest !== latest) return;
+    updCtx.busy = false;
+    updCtx.downloading = false;
+    updCtx.onProgress = null;
+    setUpdProgress(-1);
+    setUpdUI('重新下载', 'ic-refresh');
+    var msg = (err && err.message) ? String(err.message) : '';
+    if(msg.indexOf('下载失败') < 0) msg = '下载失败，网络好像开了个小差～';
+    toast(msg, 'ic-cloud');
+  });
+}
+
+function tryInstallApk(auto){
+  var plg = getApkPlugin();
+  if(!plg || !updCtx || !updCtx.path || updCtx.busy) return;
+  updCtx.busy = true;
+  setUpdUI('正在打开安装界面…', 'ic-check');
+  plg.install({ path: updCtx.path }).then(function(res){
+    if(!updCtx) return;
+    updCtx.busy = false;
+    if(res && res.needPermission){
+      updCtx.needPerm = true;
+      setUpdUI('去开启安装权限', 'ic-leaf');
+      if(!auto){
+        try{ plg.openSettings(); }catch(e){}
+        toast('打开「允许安装未知应用」后返回，会自动继续安装～', 'ic-check');
+      }
+      return;
+    }
+    updCtx.needPerm = false;
+    setUpdUI('立即安装', 'ic-check');
+    toast('安装界面打开啦，点「安装」就好～', 'ic-star');
+  }, function(err){
+    if(!updCtx) return;
+    updCtx.busy = false;
+    updCtx.needPerm = false;
+    setUpdUI('立即安装', 'ic-check');
+    toast((err && err.message) ? err.message : '打不开安装界面，再试一次吧～', 'ic-cloud');
+  });
+}
+
+// 从「允许安装未知应用」设置页返回后，自动继续安装
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState !== 'visible') return;
+  if(!updCtx || !updCtx.needPerm || !updCtx.path) return;
+  setTimeout(function(){
+    if(updCtx && updCtx.needPerm && updCtx.path && !updCtx.busy) tryInstallApk(true);
+  }, 500);
+});
 
 /* ================= 提示 & 彩带 ================= */
 var toastTimer = null;
@@ -1378,8 +1550,9 @@ document.addEventListener('click', function(e){
   if(act === 'update'){ checkUpdate(); return; }
   if(act === 'upd-close'){ closeUpdateSheet(); return; }
   if(act === 'upd-go'){
+    if(isNativeApp()){ startNativeUpdate(); return; }
     toast('开始下载啦，装好就是新版本～', 'ic-star');
-    setTimeout(closeUpdateSheet, 500);
+    setTimeout(function(){ closeUpdateSheet(); }, 500);
     return;
   }
 
