@@ -87,12 +87,19 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .stamp.lit .stamp-ic{background:var(--soft);border:1.5px solid var(--accent);box-shadow:0 7px 14px -9px var(--accent)}
 .stamp-name{font-size:10.5px;color:#B0A08C;font-weight:800}
 .stamp.lit .stamp-name{color:#7D6F5C}
+.stamp.free .stamp-ic{background:#FFF3D3;border:1.5px solid #ECCB86;box-shadow:0 7px 14px -9px #ECCB86}
+.stamp.free .stamp-name{color:#8A5A12}
 .stamp.pop .stamp-ic{animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
 @keyframes pop{0%{transform:scale(.55) rotate(-8deg)}60%{transform:scale(1.15) rotate(4deg)}100%{transform:scale(1)}}
 .bar{height:10px;border-radius:999px;background:#F5EDE0;margin:15px 0 10px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#B6DFAA,#7CB98A);transition:width .55s cubic-bezier(.3,1.2,.4,1)}
 .sum-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#A2937F;min-height:22px}
 .sum-foot .all-done{color:#4E8F60;font-weight:800}
+.sum-diet{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#FBF5EA;border:1.5px solid #F1E6D4;border-radius:14px;padding:8px 12px;margin:0 0 9px}
+.sum-diet .diet-lbl{font-size:12px;font-weight:800;color:#A2937F;letter-spacing:.5px}
+.sum-diet .diet-num{font-size:19px;font-weight:900;line-height:1;color:var(--ink)}
+.sum-diet .diet-num small{font-size:11px;font-weight:800;color:#A2937F;margin-left:2px}
+.sum-diet .diet-split{margin-left:auto;font-size:11.5px;font-weight:700;color:#A99A86;white-space:nowrap}
 .streak{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#E08A3C;background:#FFF2E0;padding:4px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
 
 /* ---------- meal ---------- */
@@ -112,8 +119,15 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .check:active{transform:scale(.88)}
 .item.done .check{background:var(--green);border-color:var(--green);color:#fff}
 .item.missed .check{background:#FFF2ED;border-color:var(--coral);color:#E0735C}
-.item.done .item-text{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#D8CABA}
 .item-text{font-size:15px;font-weight:700;line-height:1.45;padding-top:5px;word-break:break-word}
+.item-txt{word-break:break-word}
+.item.done .item-txt{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#D8CABA}
+.kind-tag{display:inline-flex;align-items:center;font-size:10px;font-weight:800;line-height:1.55;padding:0 6px;border-radius:999px;white-space:nowrap;margin-right:5px;vertical-align:1.5px;letter-spacing:.2px}
+.kind-tag.plan{background:#EAF4EA;color:#4E8F60;border:1px solid #D2E7D5}
+.kind-tag.extra{background:#FFF0EA;color:#C96A47;border:1px solid #F6D3C4}
+.item.is-extra .check{border-color:#F1CDBD}
+.meal-free-tag{display:inline-flex;align-items:center;gap:3px;vertical-align:1px;margin-left:6px;font-size:10.5px;font-weight:900;line-height:1.6;color:#8A5A12;background:#FFF3D3;border:1px solid #EDCB82;border-radius:999px;padding:0 7px}
+.free-note{margin:9px 4px 2px;background:#FFF7E3;border:1.5px dashed #ECCB86;color:#8A5A12;border-radius:13px;padding:8px 11px;font-size:12px;font-weight:700;line-height:1.55}
 .item-main{flex:1;min-width:0}
 .item-side{display:flex;align-items:center;gap:4px;flex:none;padding-top:3px}
 .miss-btn{font-size:11.5px;font-weight:800;color:#A99A88;background:#FBF4E9;border:1px solid #EFE2D0;padding:5px 9px;border-radius:999px;white-space:nowrap;transition:.15s}
@@ -149,6 +163,12 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .add-go{padding:0 15px;border-radius:14px;background:var(--deep);color:#fff;font-weight:800;font-size:14px;flex:none}
 .add-go:active{transform:scale(.96)}
 .add-wrap .hints{justify-content:flex-start;margin-top:8px}
+.add-kind-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.kind-seg{display:inline-flex;background:#F7EEE0;border:1.5px solid #EFE3D1;border-radius:999px;padding:3px;gap:2px;flex:none}
+.kind-seg button{font-size:12px;font-weight:800;line-height:1.2;color:#A39480;padding:6px 12px;border-radius:999px;transition:.15s}
+.kind-seg button.on{background:#fff;color:var(--deep);box-shadow:0 3px 8px -5px rgba(120,90,60,.5)}
+.kind-seg button[data-kind="extra"].on{color:#C96A47}
+.kind-tip{font-size:11px;font-weight:700;color:#B5A590}
 
 /* ---------- weight ---------- */
 .weight{margin-top:16px;padding:14px 14px 16px}
@@ -263,9 +283,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 }
 
 .top-text{flex:1;min-width:0}
-.wk-entry{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;background:var(--wk-green-soft);border:1.5px solid var(--wk-green-line);color:var(--wk-green-deep);font-size:12.5px;font-weight:800;flex:none;white-space:nowrap;transition:.15s}
-.wk-entry:hover{background:#E1F0E2}
-.wk-entry:active{transform:scale(.96)}
+.view-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:#F5EBDC;border:1.5px solid #EDDFC9;flex:none;margin-left:auto}
+.view-switch button{font-size:12px;font-weight:800;line-height:1.2;padding:7px 11px;border-radius:999px;color:#9C8D7B;white-space:nowrap;transition:.15s}
+.view-switch button.on{background:#fff;color:#3F7E52;box-shadow:0 3px 8px -4px rgba(120,90,60,.45)}
+.wk-top-actions .view-switch{margin-left:0}
 
 /* ---------- 一周家庭饮食计划 ---------- */
 :root{
@@ -321,7 +342,10 @@ body.wk-open{padding:0}
 .wk-mic svg{display:block}
 .wk-mhead b{font-size:13.5px;font-weight:900;color:#4A4034;white-space:nowrap}
 .wk-mhead small{margin-left:auto;font-size:10px;font-weight:700;color:#A29480;white-space:nowrap}
-.wk-dcell{min-height:146px;border-radius:18px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;background:linear-gradient(165deg,#63A374,#4B8A60);box-shadow:0 10px 18px -14px rgba(60,110,75,.7)}
+.wk-dcell{min-height:146px;width:100%;border:0;font-family:inherit;text-align:center;cursor:pointer;min-height:146px;border-radius:18px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;background:linear-gradient(165deg,#63A374,#4B8A60);box-shadow:0 10px 18px -14px rgba(60,110,75,.7);transition:filter .15s,transform .15s}
+.wk-dcell:hover{filter:brightness(1.04)}
+.wk-dcell:active{transform:scale(.985)}
+.wk-dcell:focus-visible{outline:2px solid var(--wk-green);outline-offset:2px}
 .wk-dcell .wk-dow{font-size:18px;font-weight:900;letter-spacing:1px}
 .wk-dcell .wk-date{font-size:11.5px;font-weight:600;opacity:.85}
 .wk-dcell .wk-deco{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin-top:7px}
@@ -344,6 +368,11 @@ body.wk-open{padding:0}
 .wk-foods.tight li{font-size:11.5px;line-height:1.35}
 .wk-foods .empty{color:#C0B3A0;font-weight:600;font-size:12px}
 .wk-foods .empty::before{background:#D9CCBA}
+.wk-foods li.wk-more{color:#B0A18C;font-weight:700}
+.wk-foods li.wk-more::before{background:#D9CCBA}
+.wk-foods li.wk-ex{color:#A4623E}
+.wk-foods li.wk-ex::before{background:#E08A6A}
+.wk-extag{font-style:normal;font-size:9.5px;font-weight:800;color:#C4694A;background:#FFF0EA;border:1px solid #F6D3C4;border-radius:999px;padding:0 4px;margin-right:4px;line-height:1.55;vertical-align:1px}
 .wk-cell.is-free{background:linear-gradient(160deg,#FFF5DC,#FFE9C2);border:1.6px dashed #E8C377}
 .wk-freebox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:110px;color:#8A5A16;pointer-events:none}
 .wk-freebox .wk-free-star{color:var(--wk-gold);display:grid;margin-bottom:2px}
@@ -367,8 +396,14 @@ body.wk-open{padding:0}
 .wk-icon-btn:hover{background:#EFE3CE}
 .wk-modal-foot{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .wk-grow{flex:1}
-#wkEditText{width:100%;min-height:158px;resize:vertical;border:1.5px solid #E6D8C1;border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.7;font-weight:600;color:var(--ink);background:#FFFBF3;outline:none;display:block}
-#wkEditText:focus{border-color:var(--wk-green);box-shadow:0 0 0 3px rgba(92,154,108,.14)}
+.wk-edit-sec{margin-bottom:11px}
+.wk-edit-lbl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#8D7E6B;margin:0 2px 6px}
+.wk-edit-lbl .kind-tag{margin-right:0}
+.wk-edit-lbl em{font-style:normal;font-weight:600;color:#B0A18C;font-size:11.5px}
+#wkEditText,#wkEditExtra{width:100%;resize:vertical;border:1.5px solid #E6D8C1;border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.7;font-weight:600;color:var(--ink);background:#FFFBF3;outline:none;display:block}
+#wkEditText{min-height:128px}
+#wkEditExtra{min-height:76px}
+#wkEditText:focus,#wkEditExtra:focus{border-color:var(--wk-green);box-shadow:0 0 0 3px rgba(92,154,108,.14)}
 .wk-edit-tip{background:var(--wk-gold-soft);border:1.5px dashed #E8C377;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:700;color:var(--wk-gold-dark);margin-bottom:9px;line-height:1.55}
 .wk-edit-tip[hidden]{display:none}
 .wk-modal.export{width:min(540px,100%)}
@@ -380,6 +415,8 @@ body.wk-open{padding:0}
   .wk-brand{min-width:0}
   .wk-kicker{font-size:9px;letter-spacing:1px}
   .wk-top-actions{width:100%}
+  .wk-top-actions .view-switch{width:100%;justify-content:center;margin:0 0 2px}
+  .wk-top-actions .view-switch button{flex:1;padding:8px 10px}
   .wk-top-actions .wk-btn.primary{flex:1;padding:12px 14px}
   .wk-top-actions .wk-btn.ghost{padding:10px 12px}
   .wk-rule{padding:11px 13px;gap:10px}
@@ -540,10 +577,10 @@ body.wk-open{padding:0}
       <h1>好好吃饭</h1>
       <div class="tagline">eat well · live soft</div>
     </div>
-    <button type="button" class="wk-entry" data-act="open-weekly" aria-label="打开一周家庭饮食计划">
-      <svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-cal"/></svg>
-      <span>周计划</span>
-    </button>
+    <div class="view-switch" role="group" aria-label="切换日计划与周计划">
+      <button type="button" class="on" data-act="view-day" aria-pressed="true">日计划</button>
+      <button type="button" data-act="view-week" aria-pressed="false">周计划</button>
+    </div>
   </header>
 
   <div class="datesticky">
@@ -589,7 +626,7 @@ body.wk-open{padding:0}
       <button class="upd-btn" id="updBtn" data-act="update" aria-label="检查更新">
         <span class="upd-ic"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-refresh"/></svg></span>
         <span class="upd-label">检查更新</span>
-        <span class="upd-ver">v1.5.0</span>
+        <span class="upd-ver">v1.6.0</span>
       </button>
     </div>
     <div class="foot-actions">
@@ -611,6 +648,10 @@ body.wk-open{padding:0}
       </div>
     </div>
     <div class="wk-top-actions">
+      <div class="view-switch" role="group" aria-label="切换日计划与周计划">
+        <button type="button" data-act="view-day" aria-pressed="false">日计划</button>
+        <button type="button" class="on" data-act="view-week" aria-pressed="true">周计划</button>
+      </div>
       <button type="button" class="wk-btn ghost" data-act="wk-reset">恢复示例</button>
       <button type="button" class="wk-btn primary" data-act="wk-export">
         <svg class="ic" width="16" height="16" aria-hidden="true"><use href="#ic-image"/></svg>
@@ -622,8 +663,8 @@ body.wk-open{padding:0}
   <section class="wk-rule">
     <span class="wk-rule-ic" aria-hidden="true"><svg class="ic" width="20" height="20"><use href="#ic-check"/></svg></span>
     <div class="wk-rule-text">
-      <b>先吃基础饮食，再吃其他东西</b>
-      <p>每餐先吃掉格子里的基础饮食，垫垫肚子、稳住血糖，就不容易饿过头暴饮暴食啦。</p>
+      <b>规划内先垫肚子，规划外也记下来</b>
+      <p>每餐先吃掉格子里的规划内基础饮食，垫肚子、稳血糖；规划外多吃的也记进日计划，自动计入总饮食。周计划和日计划是同一份数据，改一边另一边同步变。</p>
     </div>
     <div class="wk-free-sum" id="wkFreeSum"></div>
   </section>
@@ -635,7 +676,7 @@ body.wk-open{padding:0}
         <div class="wk-range" id="wkRange">—</div>
         <button type="button" class="wk-nav-btn" data-act="wk-next" aria-label="下一周">›</button>
       </div>
-      <span class="wk-note">每周通用模板 · 日期可切换</span>
+      <span class="wk-note">日期可切换 · 和日计划同一份数据</span>
     </div>
     <div class="wk-board-wrap">
       <div class="wk-board" id="wkBoard"></div>
@@ -644,8 +685,8 @@ body.wk-open{padding:0}
   </section>
 
   <footer class="wk-foot">
-    <p class="wk-legend"><span class="star">★</span> 点每一餐右上角的星星，就能把那一餐设成放纵餐；有放纵餐的那天会标成「放纵日」，那一餐不用吃基础饮食。点格子内容可以修改。</p>
-    <p class="wk-sub">修改会自动保存在这台设备上 · 导出图片可直接发到家庭群</p>
+    <p class="wk-legend"><span class="star">★</span> 点每一餐右上角的星星，就能把那一餐设成放纵餐；有放纵餐的那天会标成「放纵日」，那一餐不用吃规划内饮食。点格子可以修改规划内 / 规划外饮食；点左边的日期可以跳到那天的日计划。</p>
+    <p class="wk-sub">周计划和日计划共用一份数据，改一边另一边同步 · 自动保存在这台设备上 · 导出图片可直接发到家庭群</p>
   </footer>
 </div>
 
@@ -654,13 +695,20 @@ body.wk-open{padding:0}
   <div class="wk-modal" role="dialog" aria-modal="true" aria-labelledby="wkEditTitle">
     <div class="wk-modal-head">
       <div>
-        <h3 id="wkEditTitle">编辑基础饮食</h3>
-        <p id="wkEditSub">一行写一样，吃其他东西前先把它们吃掉～</p>
+        <h3 id="wkEditTitle">编辑规划内 / 规划外饮食</h3>
+        <p id="wkEditSub">规划内先垫肚子，规划外也记下来～</p>
       </div>
       <button type="button" class="wk-icon-btn" data-act="wk-edit-close" aria-label="关闭">×</button>
     </div>
-    <div class="wk-edit-tip" id="wkEditTip" hidden>这顿是星标放纵餐，不用吃基础饮食。取消星标后，这里的内容会重新生效。</div>
-    <textarea id="wkEditText" rows="6" maxlength="240" placeholder="一行写一样，例如：&#10;杂粮饭 1 小碗&#10;清蒸鲈鱼&#10;蒜蓉西兰花"></textarea>
+    <div class="wk-edit-tip" id="wkEditTip" hidden>这顿是星标放纵餐，不用吃规划内饮食；规划外想吃啥就开心吃～</div>
+    <div class="wk-edit-sec">
+      <div class="wk-edit-lbl"><span class="kind-tag plan">规划内</span>基础饮食 <em>· 吃其他东西前先吃掉</em></div>
+      <textarea id="wkEditText" rows="5" maxlength="240" placeholder="一行写一样，例如：&#10;杂粮饭 1 小碗&#10;清蒸鲈鱼&#10;蒜蓉西兰花"></textarea>
+    </div>
+    <div class="wk-edit-sec">
+      <div class="wk-edit-lbl"><span class="kind-tag extra">规划外</span>额外吃的 <em>· 计入当天总饮食，可选</em></div>
+      <textarea id="wkEditExtra" rows="3" maxlength="240" placeholder="一行写一样，例如：&#10;同事给的奶茶&#10;宵夜几串烤串"></textarea>
+    </div>
     <div class="wk-modal-foot">
       <button type="button" class="wk-btn ghost" id="wkEditStar" data-act="wk-edit-star">☆ 设为放纵餐</button>
       <div class="wk-grow"></div>
@@ -701,18 +749,18 @@ body.wk-open{padding:0}
 
 /* ================= 常量 ================= */
 var LS_KEY = 'haohao-eat-v1';
-var APP_VERSION = '1.5.0';
+var APP_VERSION = '1.6.0';
 var GITHUB_REPO = 'mzyxzj/haohao-eat';
 
 var MEALS = [
   { key:'breakfast', name:'早餐', icon:'ic-egg', time:'早上 7:00', accent:'#FFD36B', soft:'#FFF4D8', deep:'#B07C16',
-    ph:'比如：鸡蛋 + 牛奶' },
+    ph:'比如：鸡蛋 + 牛奶', phExtra:'比如：加一杯甜豆浆' },
   { key:'lunch', name:'午餐', icon:'ic-riceball', time:'中午 12:00', accent:'#8CC98F', soft:'#E8F4E5', deep:'#3F8550',
-    ph:'比如：杂粮饭 + 鸡胸肉' },
+    ph:'比如：杂粮饭 + 鸡胸肉', phExtra:'比如：多喝一碗汤' },
   { key:'dinner', name:'晚餐', icon:'ic-bowl', time:'晚上 18:30', accent:'#A9A5E0', soft:'#EEECFB', deep:'#5C56B5',
-    ph:'比如：小米粥 + 清炒时蔬' },
+    ph:'比如：小米粥 + 清炒时蔬', phExtra:'比如：宵夜几串烤串' },
   { key:'snack', name:'零食', icon:'ic-strawberry', time:'嘴馋的时候', accent:'#FF9E8C', soft:'#FFEAE4', deep:'#D0624C',
-    ph:'比如：一小把坚果' }
+    ph:'比如：一小把坚果', phExtra:'比如：一块小蛋糕' }
 ];
 
 var CHEERS = [
@@ -810,48 +858,77 @@ function wkNextMondayISO(){
   if((now.getDay() + 6) % 7 === 0) return wkISO(mon);
   return wkISO(wkAddDays(mon, 7));
 }
-function wkDefaultPlans(){
-  var out = {};
-  WK_DAYS.forEach(function(d){
-    out[d.key] = {};
-    WK_MEALS.forEach(function(m){ out[d.key][m.key] = WK_DEFAULT_PLANS[d.key][m.key].slice(); });
-  });
-  return out;
+function wkDefaultWeekStart(){
+  return wkISO(wkMondayOf(new Date()));
 }
 function wkDefaultWeekly(){
-  return {
-    title: '我家的一周基础饮食计划',
-    weekStart: wkNextMondayISO(),
-    plans: wkDefaultPlans(),
-    free: Object.assign({}, WK_DEFAULT_FREE)
-  };
+  return { title: '我家的一周基础饮食计划', weekStart: wkDefaultWeekStart(), free: {}, v: 2 };
 }
 function normalizeWeekly(raw){
   var st = wkDefaultWeekly();
   if(!raw || typeof raw !== 'object') return st;
   if(typeof raw.title === 'string' && raw.title.trim()) st.title = raw.title.trim().slice(0, 24);
   if(typeof raw.weekStart === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.weekStart)) st.weekStart = raw.weekStart;
-  if(raw.plans && typeof raw.plans === 'object'){
-    WK_DAYS.forEach(function(day){
-      var src = raw.plans[day.key];
-      if(!src || typeof src !== 'object') return;
-      WK_MEALS.forEach(function(m){
-        if(Array.isArray(src[m.key])){
-          st.plans[day.key][m.key] = src[m.key]
-            .filter(function(x){ return typeof x === 'string' && x.trim(); })
-            .map(function(x){ return x.trim().slice(0, 24); })
-            .slice(0, 6);
-        }
-      });
-    });
-  }
   if(raw.free && typeof raw.free === 'object'){
     st.free = {};
     Object.keys(raw.free).forEach(function(k){
-      if(raw.free[k] && /^(mon|tue|wed|thu|fri|sat|sun)\|(breakfast|lunch|dinner|snack)$/.test(k)) st.free[k] = true;
+      if(!raw.free[k]) return;
+      if(/^\d{4}-\d{2}-\d{2}\|(breakfast|lunch|dinner|snack)$/.test(k)){ st.free[k] = true; return; }
+      var old = /^(mon|tue|wed|thu|fri|sat|sun)\|(breakfast|lunch|dinner|snack)$/.exec(k);
+      if(old){
+        var idx = 0;
+        WK_DAYS.forEach(function(d, i){ if(d.key === old[1]) idx = i; });
+        var dk = wkISO(wkAddDays(wkParse(st.weekStart), idx));
+        st.free[dk + '|' + old[2]] = true;
+      }
     });
   }
   return st;
+}
+function wkMakeItem(text, kind){
+  return { id: newId(), text: text, status: 'pending', kind: kind || 'plan', reason: '' };
+}
+function wkSeedDefaults(st, startISO, opts){
+  opts = opts || {};
+  var start = wkParse(startISO);
+  WK_DAYS.forEach(function(day, i){
+    var dk = wkISO(wkAddDays(start, i));
+    if(!st.plans[dk]) st.plans[dk] = blankPlan();
+    var p = st.plans[dk];
+    var tplDay = WK_DEFAULT_PLANS[day.key] || {};
+    WK_MEALS.forEach(function(m){
+      if(!Array.isArray(p[m.key])) p[m.key] = [];
+      var tpl = tplDay[m.key] || [];
+      if(opts.overwrite){
+        p[m.key] = tpl.map(function(t){ return wkMakeItem(t, 'plan'); });
+      } else if(!p[m.key].length && tpl.length){
+        p[m.key] = tpl.map(function(t){ return wkMakeItem(t, 'plan'); });
+      }
+    });
+  });
+  if(opts.resetFree){
+    st.weekly.free = {};
+    var sat = wkISO(wkAddDays(start, 5));
+    st.weekly.free[sat + '|dinner'] = true;
+  }
+}
+function wkMigrateLegacy(raw, st){
+  if(!raw || typeof raw !== 'object' || !raw.plans || typeof raw.plans !== 'object') return;
+  var start = wkParse(st.weekly.weekStart);
+  WK_DAYS.forEach(function(day, i){
+    var src = raw.plans[day.key];
+    if(!src || typeof src !== 'object') return;
+    var dk = wkISO(wkAddDays(start, i));
+    WK_MEALS.forEach(function(m){
+      var texts = Array.isArray(src[m.key]) ? src[m.key].filter(function(x){ return typeof x === 'string' && x.trim(); }).map(function(x){ return x.trim().slice(0, 24); }) : [];
+      if(!texts.length) return;
+      if(!st.plans[dk]) st.plans[dk] = blankPlan();
+      var p = st.plans[dk];
+      if(!Array.isArray(p[m.key])) p[m.key] = [];
+      if(p[m.key].length) return;
+      p[m.key] = texts.map(function(t){ return wkMakeItem(t, 'plan'); });
+    });
+  });
 }
 
 /* ================= 小工具 ================= */
@@ -878,6 +955,8 @@ var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (po
 
 /* ================= 状态 ================= */
 function blankPlan(){ return { breakfast:[], lunch:[], dinner:[], snack:[] }; }
+function itemKind(it){ return (it && it.kind === 'extra') ? 'extra' : 'plan'; }
+function isFreeOn(dateKey, meal){ return !!(state.weekly && state.weekly.free && state.weekly.free[dateKey + '|' + meal]); }
 
 function loadState(){
   try{
@@ -885,16 +964,22 @@ function loadState(){
     if(raw){
       var s = JSON.parse(raw);
       if(s && s.plans){
-        return {
+        var st = {
           plans: s.plans,
           weights: s.weights || {},
           goal: (typeof s.goal === 'number') ? s.goal : null,
           weekly: normalizeWeekly(s.weekly)
         };
+        wkMigrateLegacy(s.weekly, st);
+        try{ localStorage.setItem(LS_KEY, JSON.stringify(st)); }catch(e){}
+        return st;
       }
     }
   }catch(e){}
-  return { plans:{}, weights:{}, goal:null, weekly: normalizeWeekly(null) };
+  var fresh = { plans:{}, weights:{}, goal:null, weekly: normalizeWeekly(null) };
+  wkSeedDefaults(fresh, fresh.weekly.weekStart, { resetFree: true });
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(fresh)); }catch(e){}
+  return fresh;
 }
 function save(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
@@ -939,24 +1024,31 @@ function mealByKey(k){
   return null;
 }
 function isMealComplete(k){
+  if(isFreeOn(currentKey, k)) return true;
   var p = planOf(currentKey);
   if(!p) return false;
-  var arr = p[k] || [];
+  var arr = (p[k] || []).filter(function(i){ return itemKind(i) === 'plan'; });
   if(!arr.length) return false;
   return arr.every(function(i){ return i.status === 'done'; });
 }
 function dayStats(key){
   var p = state.plans[key];
-  var total = 0, done = 0;
+  var total = 0, done = 0, extra = 0, extraDone = 0;
   if(p){
     MEALS.forEach(function(m){
+      var freeMeal = isFreeOn(key, m.key);
       (p[m.key] || []).forEach(function(i){
-        total++;
-        if(i.status === 'done') done++;
+        if(itemKind(i) === 'extra'){
+          extra++;
+          if(i.status === 'done') extraDone++;
+        } else if(!freeMeal){
+          total++;
+          if(i.status === 'done') done++;
+        }
       });
     });
   }
-  return { total: total, done: done };
+  return { total: total, done: done, extra: extra, extraDone: extraDone, eaten: done + extraDone };
 }
 function dayComplete(key){
   var s = dayStats(key);
@@ -979,6 +1071,8 @@ function initKey(){
 var currentKey = initKey();
 var addOpen = new Set();
 var addDraft = {};
+var addKind = {};
+function addKindOf(slot){ return addKind[slot] === 'extra' ? 'extra' : 'plan'; }
 var goalOpen = false;
 var focusTarget = null;
 var justLit = [];
@@ -1005,26 +1099,33 @@ function renderDate(){
 
 function renderSummary(){
   var p = planOf(currentKey) || blankPlan();
-  var total = 0, done = 0;
+  var planTotal = 0, planDone = 0, extraTotal = 0, extraDone = 0;
   var stamps = MEALS.map(function(m){
     var arr = p[m.key] || [];
-    total += arr.length;
-    var d = arr.filter(function(i){ return i.status === 'done'; }).length;
-    done += d;
-    var lit = arr.length > 0 && d === arr.length;
+    var freeMeal = isFreeOn(currentKey, m.key);
+    var planArr = freeMeal ? [] : arr.filter(function(i){ return itemKind(i) === 'plan'; });
+    var exArr = arr.filter(function(i){ return itemKind(i) === 'extra'; });
+    var d = planArr.filter(function(i){ return i.status === 'done'; }).length;
+    planTotal += planArr.length;
+    planDone += d;
+    extraTotal += exArr.length;
+    extraDone += exArr.filter(function(i){ return i.status === 'done'; }).length;
+    var lit = freeMeal || (planArr.length > 0 && d === planArr.length);
     var pop = justLit.indexOf(m.key) >= 0;
-    return '<div class="stamp '+(lit?'lit ':'')+(pop?'pop':'')+'" style="--accent:'+m.accent+';--soft:'+m.soft+'">'
+    return '<div class="stamp '+(lit?'lit ':'')+(freeMeal?'free ':'')+(pop?'pop':'')+'" style="--accent:'+m.accent+';--soft:'+m.soft+'">'
       + '<div class="stamp-ic">'+icon(m.icon,29)+'</div>'
       + '<span class="stamp-name">'+m.name+'</span>'
       + '</div>';
   }).join('');
 
-  var rate = total ? Math.round(done / total * 100) : 0;
+  var eaten = planDone + extraDone;
+  var rate = planTotal ? Math.round(planDone / planTotal * 100) : 0;
   var streak = calcStreak();
   var foot;
-  if(total === 0) foot = '<span>这一天还没有计划</span>';
-  else if(rate === 100) foot = '<span class="all-done">全部完美完成，你太棒啦！</span>';
-  else foot = '<span>还差 '+(total-done)+' 项，慢慢来～</span>';
+  if(planTotal === 0 && extraTotal === 0) foot = '<span>这一天还没有计划</span>';
+  else if(planTotal === 0) foot = '<span>只记了规划外饮食，轻松点～</span>';
+  else if(rate === 100) foot = '<span class="all-done">规划内全部完美完成，你太棒啦！</span>';
+  else foot = '<span>规划内还差 '+(planTotal-planDone)+' 项，慢慢来～</span>';
   if(streak > 0 && currentKey === todayKey()){
     foot += '<span class="streak">'+icon('ic-flame',15)+'连续 '+streak+' 天</span>';
   }
@@ -1032,12 +1133,17 @@ function renderSummary(){
   $('#summary').innerHTML =
     '<div class="sum-top">'
     + '<div class="sum-left">'
-      + '<div class="sum-big"><b>'+done+'</b><i>/'+total+'</i></div>'
-      + '<div class="sum-cap">完美完成</div>'
+      + '<div class="sum-big"><b>'+planDone+'</b><i>/'+planTotal+'</i></div>'
+      + '<div class="sum-cap">规划内完成</div>'
     + '</div>'
     + '<div class="stamps">'+stamps+'</div>'
     + '</div>'
     + '<div class="bar"><i style="width:'+rate+'%"></i></div>'
+    + '<div class="sum-diet" aria-label="总饮食">'
+      + '<span class="diet-lbl">总饮食</span>'
+      + '<span class="diet-num">'+eaten+'<small>项</small></span>'
+      + '<span class="diet-split">规划内 '+planDone+'/'+planTotal+' · 规划外 '+extraDone+(extraTotal > extraDone ? '/'+extraTotal : '')+'</span>'
+    + '</div>'
     + '<div class="sum-foot">'+foot+'</div>';
 }
 
@@ -1070,22 +1176,24 @@ function itemHTML(it){
   if(st === 'done') checkInner = icon('ic-check',16);
   else if(st === 'missed') checkInner = icon('ic-x',14);
 
-  return '<div class="item '+st+'" data-id="'+it.id+'">'
+  var kind = itemKind(it);
+  return '<div class="item '+st+(kind === 'extra' ? ' is-extra' : '')+'" data-id="'+it.id+'">'
     + '<button class="check" data-act="cycle" aria-label="切换完成状态">'+checkInner+'</button>'
-    + '<div class="item-main"><div class="item-text">'+esc(it.text)+'</div>'+reason+'</div>'
+    + '<div class="item-main"><div class="item-text"><span class="kind-tag '+kind+'">'+(kind === 'extra' ? '规划外' : '规划内')+'</span><span class="item-txt">'+esc(it.text)+'</span></div>'+reason+'</div>'
     + '<div class="item-side">'+side+'<button class="del" data-act="del" aria-label="删除">'+icon('ic-x',12)+'</button></div>'
     + '</div>';
 }
 
 /* 常吃预设：完全来自历史记录 —— 只统计「完美完成」的条目，按吃过的次数排序 */
 var HINT_LIMIT = 10;
-function mealHints(slot){
+function mealHints(slot, kind){
+  kind = kind || 'plan';
   var count = {}, last = {};
   Object.keys(state.plans || {}).forEach(function(dk){
     var p = state.plans[dk];
     if(!p) return;
     (p[slot] || []).forEach(function(it){
-      if(!it || it.status !== 'done') return;
+      if(!it || it.status !== 'done' || itemKind(it) !== kind) return;
       var t = String(it.text || '').trim();
       if(!t) return;
       count[t] = (count[t] || 0) + 1;
@@ -1101,9 +1209,10 @@ function mealHints(slot){
   }).slice(0, HINT_LIMIT);
 }
 
-function hintChips(slot){
-  return mealHints(slot).map(function(h){
-    return '<button class="chip" data-act="hint" data-slot="'+slot+'" data-text="'+esc(h.text)+'">'
+function hintChips(slot, kind){
+  kind = kind || 'plan';
+  return mealHints(slot, kind).map(function(h){
+    return '<button class="chip" data-act="hint" data-slot="'+slot+'" data-kind="'+kind+'" data-text="'+esc(h.text)+'">'
       + '<span class="chip-t">'+esc(h.text)+'</span>'
       + '<span class="chip-n">'+h.n+' 次</span></button>';
   }).join('');
@@ -1114,16 +1223,32 @@ function renderMeals(){
 
   var html = MEALS.map(function(m){
     var arr = p[m.key] || [];
-    var done = arr.filter(function(i){ return i.status === 'done'; }).length;
-    var meta = arr.length ? (m.time + ' · 已完成 ' + done + '/' + arr.length) : (m.time + ' · 还没计划');
+    var freeMeal = isFreeOn(currentKey, m.key);
+    var planArr = arr.filter(function(i){ return itemKind(i) === 'plan'; });
+    var extraArr = arr.filter(function(i){ return itemKind(i) === 'extra'; });
+    var pd = planArr.filter(function(i){ return i.status === 'done'; }).length;
+    var meta;
+    if(freeMeal){
+      meta = m.time + ' · 放纵餐' + (extraArr.length ? ' · 规划外 ' + extraArr.length + ' 项' : '');
+    } else if(!arr.length){
+      meta = m.time + ' · 还没计划';
+    } else {
+      meta = m.time + ' · ' + (planArr.length ? '规划内 ' + pd + '/' + planArr.length : '没有规划内');
+      if(extraArr.length) meta += ' · 规划外 ' + extraArr.length + ' 项';
+    }
 
+    var freeNote = '<div class="free-note">这顿是放纵餐 · 规划内不用吃，开心吃就好～（取消星标后会恢复）</div>';
     var open = addOpen.has(m.key);
-    var hints = mealHints(m.key);
+    var ak = freeMeal ? 'extra' : addKindOf(m.key);
+    var hints = mealHints(m.key, ak);
     var hasHints = hints.length > 0;
-    var chips = hintChips(m.key);
+    var chips = hintChips(m.key, ak);
+    var visible = freeMeal ? extraArr : arr;
 
     var body;
-    if(arr.length){
+    if(freeMeal){
+      body = freeNote + visible.map(itemHTML).join('');
+    } else if(arr.length){
       body = arr.map(itemHTML).join('');
     } else if(open){
       body = '<div class="empty" style="padding:13px 6px 2px"><p>还没想好'+m.name+'吃什么？'
@@ -1136,19 +1261,30 @@ function renderMeals(){
     }
 
     var list = hasHints
-      ? '<div class="hint-cap">常吃的 · 数字是吃过的次数</div><div class="hints">' + chips + '</div>'
-      : '<p class="hint-empty">吃过并打勾的食物，会按次数出现在这里</p>';
+      ? '<div class="hint-cap">' + (ak === 'extra' ? '常吃的规划外' : '常吃的规划内') + ' · 数字是吃过的次数</div><div class="hints">' + chips + '</div>'
+      : '<p class="hint-empty">' + (ak === 'extra' ? '规划外吃过的食物打勾后，会按次数出现在这里' : '吃过并打勾的规划内食物，会按次数出现在这里') + '</p>';
+
+    var ph = esc(ak === 'extra' ? (m.phExtra || m.ph) : m.ph);
 
     return '<section class="card meal" style="--accent:'+m.accent+';--soft:'+m.soft+';--deep:'+m.deep+'">'
       + '<div class="meal-head">'
         + '<div class="meal-icon">'+icon(m.icon,32)+'</div>'
-        + '<div class="meal-title"><h2>'+m.name+'</h2><div class="meal-meta">'+meta+'</div></div>'
+        + '<div class="meal-title"><h2>'+m.name+(freeMeal ? '<span class="meal-free-tag">'+icon('ic-star',10)+'放纵餐</span>' : '')+'</h2><div class="meal-meta">'+meta+'</div></div>'
         + '<button class="add-btn" data-act="toggle-add" data-slot="'+m.key+'">'+icon('ic-plus',12)+'添加</button>'
       + '</div>'
       + '<div class="items">'+body+'</div>'
       + '<div class="add-wrap '+(open?'open':'')+'">'
+        + '<div class="add-kind-bar">'
+          + (freeMeal
+              ? '<span class="kind-tip">放纵餐 · 这顿吃到的都记为规划外，计入总饮食</span>'
+              : '<div class="kind-seg" role="group" aria-label="食物类型">'
+                + '<button type="button" class="'+(ak === 'plan' ? 'on' : '')+'" data-act="add-kind" data-slot="'+m.key+'" data-kind="plan" aria-pressed="'+(ak === 'plan' ? 'true' : 'false')+'">规划内</button>'
+                + '<button type="button" class="'+(ak === 'extra' ? 'on' : '')+'" data-act="add-kind" data-slot="'+m.key+'" data-kind="extra" aria-pressed="'+(ak === 'extra' ? 'true' : 'false')+'">规划外</button>'
+                + '</div>'
+                + '<span class="kind-tip">'+(ak === 'extra' ? '计划外额外吃的，也计入今天总饮食' : '吃其他东西前先把它吃掉')+'</span>')
+        + '</div>'
         + '<div class="add-row">'
-          + '<input class="add-input" data-slot="'+m.key+'" maxlength="24" placeholder="'+esc(m.ph)+'" value="'+esc(addDraft[m.key] || '')+'" aria-label="添加'+m.name+'">'
+          + '<input class="add-input" data-slot="'+m.key+'" maxlength="24" placeholder="'+ph+'" value="'+esc(addDraft[m.key] || '')+'" aria-label="添加'+m.name+'">'
           + '<button class="add-go" data-act="add-go" data-slot="'+m.key+'">加入</button>'
         + '</div>'
         + list
@@ -1326,18 +1462,19 @@ function go(key){
   currentKey = key;
   addOpen.clear();
   addDraft = {};
+  addKind = {};
   goalOpen = false;
   justLit = [];
   renderAll();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function addItem(slot, text){
+function addItem(slot, text, kind){
   text = String(text || '').trim();
   if(!text) return;
   var p = planOf(currentKey, true);
   if(text.length > 24) text = text.slice(0, 24);
-  p[slot].push({ id: newId(), text: text, status: 'pending', reason: '' });
+  p[slot].push({ id: newId(), text: text, status: 'pending', kind: (kind === 'extra' ? 'extra' : 'plan'), reason: '' });
   save();
 }
 
@@ -1346,7 +1483,7 @@ function submitAdd(slot){
   if(!inp) return;
   var v = inp.value.trim();
   if(!v){ inp.focus(); return; }
-  addItem(slot, v);
+  addItem(slot, v, isFreeOn(currentKey, slot) ? 'extra' : addKindOf(slot));
   delete addDraft[slot];
   focusTarget = { type:'add', slot: slot };
   renderAll();
@@ -1499,12 +1636,14 @@ function applyImport(data){
   if(!data || typeof data !== 'object' || !data.plans) throw new Error('bad');
   if(!confirm('导入会覆盖这台设备上现有的记录，确定吗？')) return false;
   var prevWeekly = state.weekly;
-  state = {
+  var next = {
     plans: data.plans || {},
     weights: data.weights || {},
     goal: (typeof data.goal === 'number') ? data.goal : null,
     weekly: data.weekly ? normalizeWeekly(data.weekly) : normalizeWeekly(prevWeekly)
   };
+  if(data.weekly) wkMigrateLegacy(data.weekly, next);
+  state = next;
   save();
   currentKey = initKey();
   closeBackupSheet();
@@ -1890,15 +2029,21 @@ function wkTodayLabel(){
   var d = new Date();
   return d.getFullYear() + '.' + wkPad2(d.getMonth() + 1) + '.' + wkPad2(d.getDate());
 }
-function wkIsFree(day, meal){ return !!state.weekly.free[day + '|' + meal]; }
+function wkDateOfDay(dayKey){
+  var idx = 0;
+  WK_DAYS.forEach(function(d, i){ if(d.key === dayKey) idx = i; });
+  return wkISO(wkAddDays(wkParse(state.weekly.weekStart), idx));
+}
+function wkIsFree(day, meal){ return isFreeOn(wkDateOfDay(day), meal); }
 function wkDayHasFree(dayKey){
-  for(var i = 0; i < WK_MEALS.length; i++) if(wkIsFree(dayKey, WK_MEALS[i].key)) return true;
+  var dk = wkDateOfDay(dayKey);
+  for(var i = 0; i < WK_MEALS.length; i++) if(isFreeOn(dk, WK_MEALS[i].key)) return true;
   return false;
 }
 function wkFreeList(){
   var out = [];
   WK_DAYS.forEach(function(d){
-    WK_MEALS.forEach(function(m){ if(wkIsFree(d.key, m.key)) out.push({ day: d.key, meal: m.key }); });
+    WK_MEALS.forEach(function(m){ if(wkIsFree(d.key, m.key)) out.push({ day: d.key, meal: m.key, date: wkDateOfDay(d.key) }); });
   });
   return out;
 }
@@ -1935,31 +2080,39 @@ function wkRenderBoard(){
   WK_DAYS.forEach(function(day, i){
     var freeDay = wkDayHasFree(day.key);
     var dt = wkAddDays(start, i);
+    var dk = wkISO(dt);
     html += '<div class="wk-row wk-dayrow' + (freeDay ? ' is-free-day' : '') + '">';
-    html += '<div class="wk-dcell' + (freeDay ? ' is-free' : '') + '">'
+    html += '<button type="button" class="wk-dcell' + (freeDay ? ' is-free' : '') + '" data-act="wk-open-day" data-date="' + dk + '" aria-label="查看' + day.name + ' ' + wkFmtMD(dt) + '的日计划">'
       + '<span class="wk-dow">' + day.name + '</span>'
       + '<span class="wk-date">' + wkFmtMD(dt) + '</span>'
       + (freeDay ? '<span class="wk-free-tag">' + wkStarSvg(10) + '放纵日</span>' : '<span class="wk-deco"></span>')
-      + '</div>';
+      + '</button>';
 
     WK_MEALS.forEach(function(m){
       var fr = wkIsFree(day.key, m.key);
-      var items = (w.plans[day.key] && w.plans[day.key][m.key]) || [];
-      var aria = day.name + m.name + '基础饮食，点击编辑';
+      var items = (state.plans[dk] && state.plans[dk][m.key]) || [];
+      var aria = day.name + ' ' + m.name + ' 规划内、规划外饮食，点击编辑';
       html += '<div class="wk-cell' + (fr ? ' is-free' : '') + '" data-act="wk-edit" data-day="' + day.key + '" data-meal="' + m.key + '" style="--dot:' + m.color + '" tabindex="0" role="button" aria-label="' + aria + '">'
         + '<button type="button" class="wk-star' + (fr ? ' on' : '') + '" data-act="wk-star" data-day="' + day.key + '" data-meal="' + m.key + '" aria-pressed="' + (fr ? 'true' : 'false') + '" aria-label="把' + day.name + m.name + '设为放纵餐" title="' + (fr ? '取消放纵餐' : '设为放纵餐') + '">' + wkStarSvg(18) + '</button>';
       if(fr){
         html += '<div class="wk-freebox">'
           + '<span class="wk-free-star">' + wkStarSvg(28) + '</span>'
           + '<b>放纵餐</b>'
-          + '<i>这顿不吃基础饮食</i>'
+          + '<i>这顿不吃规划内饮食</i>'
           + '<em>想吃什么，开心就好～</em>'
           + '</div>';
       } else if(!items.length){
         html += '<ul class="wk-foods"><li class="empty">还没写，点一下添加～</li></ul>';
       } else {
+        var maxShow = 7;
+        var shownItems = items.slice(0, maxShow);
+        var moreNum = items.length - shownItems.length;
         html += '<ul class="wk-foods' + (items.length >= 5 ? ' tight' : '') + '">'
-          + items.slice(0, 6).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('')
+          + shownItems.map(function(it){
+              var ex = itemKind(it) === 'extra';
+              return '<li' + (ex ? ' class="wk-ex"' : '') + '>' + (ex ? '<i class="wk-extag">规划外</i>' : '') + esc(it.text) + '</li>';
+            }).join('')
+          + (moreNum > 0 ? '<li class="wk-more">还有 ' + moreNum + ' 样…</li>' : '')
           + '</ul>';
       }
       html += '</div>';
@@ -2004,11 +2157,12 @@ function wkRefresh(){
 
 /* ---------- 放纵餐 & 编辑 ---------- */
 function wkToggleFree(day, meal){
-  var k = day + '|' + meal;
+  var k = wkDateOfDay(day) + '|' + meal;
   var w = state.weekly;
   var was = !!w.free[k];
   if(was) delete w.free[k]; else w.free[k] = true;
   save();
+  renderAll();
   wkRenderBoard();
   wkRenderSummary();
   var nm = wkDayObj(day).name + wkMealObj(meal).name;
@@ -2018,13 +2172,33 @@ function wkToggleFree(day, meal){
   if(star && (!em || em.hidden)) star.focus({ preventScroll: true });
 }
 
-function wkReadLines(){
-  var ta = $('#wkEditText');
+function wkReadLinesOf(sel){
+  var ta = $(sel);
   return ((ta && ta.value) || '').split(/\r?\n/)
     .map(function(s){ return s.trim(); })
     .filter(Boolean)
     .slice(0, 6)
     .map(function(s){ return s.slice(0, 24); });
+}
+function wkReadLines(){ return wkReadLinesOf('#wkEditText'); }
+function wkApplyMealItems(dk, meal, planLines, extraLines){
+  var p = planOf(dk, true);
+  var old = (p[meal] || []).slice();
+  function build(lines, kind){
+    return lines.map(function(t){
+      var idx = -1;
+      for(var i = 0; i < old.length; i++){
+        if(old[i].text === t && itemKind(old[i]) === kind){ idx = i; break; }
+      }
+      if(idx >= 0) return old.splice(idx, 1)[0];
+      return { id: newId(), text: t, status: 'pending', kind: kind, reason: '' };
+    });
+  }
+  var planItems = build(planLines, 'plan');
+  var extraItems = build(extraLines, 'extra');
+  p[meal] = planItems.concat(extraItems);
+  var any = MEALS.some(function(m){ return (p[m.key] || []).length > 0; });
+  if(!any) delete state.plans[dk];
 }
 
 function wkSyncEditorUI(){
@@ -2032,15 +2206,17 @@ function wkSyncEditorUI(){
   var fr = wkIsFree(wkEditCtx.day, wkEditCtx.meal);
   $('#wkEditTip').hidden = !fr;
   $('#wkEditSub').textContent = fr
-    ? '这顿是放纵餐，暂时用不上基础饮食；取消星标后会恢复下面的内容。'
-    : '一行写一样，吃其他东西前先把它们吃掉～';
+    ? '这顿是放纵餐，暂时不用吃规划内；规划外还是可以记下来～'
+    : '规划内先垫肚子，规划外也记下来，两边都能改～';
   $('#wkEditStar').textContent = fr ? '★ 取消放纵餐' : '☆ 设为放纵餐';
 }
 
 function wkOpenEditor(day, meal){
   wkEditCtx = { day: day, meal: meal };
-  $('#wkEditTitle').textContent = '基础饮食 · ' + wkDayObj(day).name + ' ' + wkMealObj(meal).name;
-  $('#wkEditText').value = ((state.weekly.plans[day] && state.weekly.plans[day][meal]) || []).join('\n');
+  $('#wkEditTitle').textContent = '规划内 / 规划外 · ' + wkDayObj(day).name + ' ' + wkMealObj(meal).name;
+  var arr = (state.plans[wkDateOfDay(day)] && state.plans[wkDateOfDay(day)][meal]) || [];
+  $('#wkEditText').value = arr.filter(function(it){ return itemKind(it) === 'plan'; }).map(function(it){ return it.text; }).join('\n');
+  $('#wkEditExtra').value = arr.filter(function(it){ return itemKind(it) === 'extra'; }).map(function(it){ return it.text; }).join('\n');
   wkSyncEditorUI();
   var m = $('#wkEditMask');
   m.hidden = false;
@@ -2059,12 +2235,15 @@ function wkCloseEditor(){
 function wkSaveEditor(){
   if(!wkEditCtx) return;
   var label = wkDayObj(wkEditCtx.day).name + ' ' + wkMealObj(wkEditCtx.meal).name;
-  state.weekly.plans[wkEditCtx.day][wkEditCtx.meal] = wkReadLines();
+  var pl = wkReadLinesOf('#wkEditText');
+  var ex = wkReadLinesOf('#wkEditExtra');
+  wkApplyMealItems(wkDateOfDay(wkEditCtx.day), wkEditCtx.meal, pl, ex);
   save();
   var day = wkEditCtx.day, meal = wkEditCtx.meal;
   wkCloseEditor();
+  renderAll();
   wkRenderBoard();
-  toast(label + ' 的基础饮食已保存', 'ic-check');
+  toast(label + ' 的饮食已保存（规划内 ' + pl.length + ' · 规划外 ' + ex.length + '）', 'ic-check');
   var cell = document.querySelector('#wkBoard .wk-cell[data-day="' + day + '"][data-meal="' + meal + '"]');
   if(cell) cell.focus({ preventScroll: true });
 }
@@ -2079,21 +2258,27 @@ function wkShiftWeek(n){
 }
 
 function wkResetExample(){
-  if(!confirm('把标题、食谱和放纵餐都恢复成示例内容？')) return;
+  if(!confirm('把这一周每天的饮食计划和放纵餐都恢复成示例内容？这一周的记录会被替换。')) return;
   var ws = state.weekly.weekStart;
   state.weekly = wkDefaultWeekly();
   state.weekly.weekStart = ws;
+  wkSeedDefaults(state, ws, { overwrite: true, resetFree: true });
   save();
   var t = $('#wkTitle');
   if(t){ t.value = state.weekly.title; wkFitTitle(); }
+  renderAll();
   wkRenderAll();
   toast('已恢复示例计划', 'ic-leaf');
 }
 
 /* ---------- 打开 / 关闭周计划 ---------- */
-function wkOpen(fromHistory){
+function wkOpen(fromHistory, syncWeek){
   var view = $('#weeklyView');
   if(!view || !view.hidden) return;
+  if(syncWeek){
+    var mon = wkISO(wkMondayOf(wkParse(currentKey)));
+    if(state.weekly.weekStart !== mon){ state.weekly.weekStart = mon; save(); }
+  }
   var app = $('.app');
   if(app) app.style.display = 'none';
   document.body.classList.add('wk-open');
@@ -2116,6 +2301,7 @@ function wkClose(fromHistory){
   document.body.classList.remove('wk-open');
   var app = $('.app');
   if(app) app.style.display = '';
+  renderAll();
   if(!fromHistory){
     if(location.hash === '#weekly' && history.state && history.state.wk){
       history.back();
@@ -2290,9 +2476,9 @@ function wkDrawPoster(scale){
 
   c.textAlign = 'left';
   wkSetFont(c, 19, 800); c.fillStyle = '#2F5B3D';
-  c.fillText('先吃基础饮食，再吃其他东西', WK_PAD + 72, cardY + 34);
+  c.fillText('规划内先垫肚子，规划外也记下来', WK_PAD + 72, cardY + 34);
   wkSetFont(c, 14.5, 500); c.fillStyle = '#57705D';
-  c.fillText('每餐先吃掉格子里的基础饮食，垫垫肚子、稳住血糖，不容易饿过头暴饮暴食。', WK_PAD + 72, cardY + 59);
+  c.fillText('每餐先吃掉格子里的规划内基础饮食，垫肚子、稳血糖；规划外多吃的也记下来，计入总饮食。', WK_PAD + 72, cardY + 59);
 
   /* 放纵餐药丸 */
   var fl = wkFreeList();
@@ -2338,6 +2524,7 @@ function wkDrawPoster(scale){
     var rowY = WK_ROW_TOP + di * WK_ROW_STEP;
     var freeDay = wkDayHasFree(day.key);
     var dt = wkAddDays(start, di);
+    var dk = wkISO(dt);
     var md = wkFmtMD(dt);
 
     if(freeDay){
@@ -2385,7 +2572,9 @@ function wkDrawPoster(scale){
     WK_MEALS.forEach(function(m, mi){
       var x = WK_PAD + WK_COL_X[mi];
       var fr = wkIsFree(day.key, m.key);
-      var items = (w.plans[day.key] && w.plans[day.key][m.key]) || [];
+      var items = ((state.plans[dk] && state.plans[dk][m.key]) || []).map(function(it){
+        return (itemKind(it) === 'extra' ? '＋' : '') + it.text;
+      });
 
       c.save();
       if(!fr){
@@ -2421,7 +2610,7 @@ function wkDrawPoster(scale){
         wkSetFont(c, 20, 900); c.fillStyle = WK_C.goldDark;
         c.fillText('放纵餐', ccx, rowY + 94);
         wkSetFont(c, 12.5, 700); c.fillStyle = '#A67C3E';
-        c.fillText('这顿不吃基础饮食', ccx, rowY + 116);
+        c.fillText('这顿不吃规划内饮食', ccx, rowY + 116);
         wkSetFont(c, 12, 600); c.fillStyle = '#B48E58';
         c.fillText('想吃什么，开心就好～', ccx, rowY + 135);
         c.textAlign = 'left';
@@ -2431,13 +2620,15 @@ function wkDrawPoster(scale){
         c.fillText('还没写，点一下添加～', x + WK_MEAL_COL_W / 2, rowY + 82);
         c.textAlign = 'left';
       } else {
-        var n = Math.min(items.length, 6);
+        var lines = items;
+        if(lines.length > 6) lines = lines.slice(0, 5).concat('…另 ' + (items.length - 5) + ' 样');
+        var n = Math.min(lines.length, 6);
         var fs = n <= 3 ? 15 : (n === 4 ? 13.8 : 12.5);
         var lh = n <= 3 ? 32 : (n === 4 ? 26 : 22);
         var blockH = n * lh;
         var top = rowY + (WK_ROW_H - blockH) / 2;
         var maxW = WK_MEAL_COL_W - 34 - 16;
-        items.slice(0, 6).forEach(function(t, i){
+        lines.slice(0, 6).forEach(function(t, i){
           var cy = top + i * lh + lh / 2;
           c.beginPath(); c.arc(x + 21, cy + 0.5, 3.5, 0, Math.PI * 2);
           c.fillStyle = m.color; c.fill();
@@ -2455,7 +2646,7 @@ function wkDrawPoster(scale){
 
   c.textAlign = 'left';
   wkSetFont(c, 13.5, 700); c.fillStyle = WK_C.muted;
-  c.fillText('基础饮食先垫肚子  ·  放纵餐放心享受', WK_PAD, 1482);
+  c.fillText('规划内先垫肚子  ·  规划外也记下来  ·  放纵餐放心享受', WK_PAD, 1482);
   c.textAlign = 'right';
   wkSetFont(c, 12, 600); c.fillStyle = '#AFA08B';
   c.fillText('好好吃饭 · 一周家庭饮食计划  ｜  生成于 ' + wkTodayLabel(), WK_PAD + WK_CONTENT_W, 1482);
@@ -2624,9 +2815,11 @@ function wkInit(){
       }
     }
   });
-  $('#wkEditText').addEventListener('keydown', function(e){
+  var wkEditKeys = function(e){
     if((e.ctrlKey || e.metaKey) && e.key === 'Enter') wkSaveEditor();
-  });
+  };
+  $('#wkEditText').addEventListener('keydown', wkEditKeys);
+  $('#wkEditExtra').addEventListener('keydown', wkEditKeys);
   window.addEventListener('resize', function(){
     if(!$('#weeklyView').hidden) wkFitTitle();
   });
@@ -2701,8 +2894,18 @@ document.addEventListener('click', function(e){
   if(act === 'prev'){ go(shiftKey(currentKey, -1)); return; }
   if(act === 'next'){ go(shiftKey(currentKey, 1)); return; }
 
-  if(act === 'open-weekly'){ wkOpen(); return; }
-  if(act === 'close-weekly'){ wkClose(); return; }
+  if(act === 'open-weekly' || act === 'view-week'){ wkOpen(false, true); return; }
+  if(act === 'close-weekly' || act === 'view-day'){ wkClose(); return; }
+  if(act === 'wk-open-day'){
+    var goDate = el.dataset.date;
+    wkClose();
+    if(goDate){
+      currentKey = goDate; addOpen.clear(); addDraft = {}; addKind = {}; goalOpen = false; justLit = [];
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+    return;
+  }
   if(act === 'wk-star'){ wkToggleFree(el.dataset.day, el.dataset.meal); return; }
   if(act === 'wk-edit'){ wkOpenEditor(el.dataset.day, el.dataset.meal); return; }
   if(act === 'wk-prev'){ wkShiftWeek(-1); return; }
@@ -2713,8 +2916,10 @@ document.addEventListener('click', function(e){
   if(act === 'wk-edit-save'){ wkSaveEditor(); return; }
   if(act === 'wk-edit-star'){
     if(!wkEditCtx) return;
-    state.weekly.plans[wkEditCtx.day][wkEditCtx.meal] = wkReadLines();
-    wkToggleFree(wkEditCtx.day, wkEditCtx.meal);
+    var ec = wkEditCtx;
+    wkApplyMealItems(wkDateOfDay(ec.day), ec.meal, wkReadLinesOf('#wkEditText'), wkReadLinesOf('#wkEditExtra'));
+    save();
+    wkToggleFree(ec.day, ec.meal);
     wkSyncEditorUI();
     return;
   }
@@ -2739,11 +2944,20 @@ document.addEventListener('click', function(e){
     return;
   }
 
+  if(act === 'add-kind'){
+    var ks = el.dataset.slot;
+    addKind[ks] = (el.dataset.kind === 'extra') ? 'extra' : 'plan';
+    focusTarget = { type:'add', slot: ks };
+    renderMeals();
+    afterRender();
+    return;
+  }
+
   if(act === 'hint'){
     var hs = el.dataset.slot;
     var ae = document.activeElement;
     var wasTyping = !!(ae && ae.classList && ae.classList.contains('add-input') && ae.dataset.slot === hs);
-    addItem(hs, el.dataset.text);
+    addItem(hs, el.dataset.text, el.dataset.kind || addKindOf(hs));
     if(wasTyping && addOpen.has(hs)) focusTarget = { type:'add', slot: hs };
     renderAll();
     return;
