@@ -1,5 +1,5 @@
 /* 好好吃饭 · 离线缓存 */
-var CACHE = 'haohao-eat-v5';
+var CACHE = 'haohao-eat-v6';
 var CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
