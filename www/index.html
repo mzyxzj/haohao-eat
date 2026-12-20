@@ -108,6 +108,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .meal-icon{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 5px 10px -7px rgba(120,90,60,.5)}
 .meal-title{flex:1;min-width:0}
 .meal-title h2{font-size:17px;font-weight:900;letter-spacing:.4px;line-height:1.2}
+.meal-note{color:#C4694A;font-weight:800}
 .meal-meta{font-size:12px;color:#9C8D7B;margin-top:3px;font-weight:700}
 .add-btn{flex:none;background:#fff;border:1.5px solid var(--accent);color:var(--deep);font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:3px;transition:.15s;box-shadow:0 5px 10px -7px var(--accent)}
 .add-btn:hover{transform:translateY(-1px)}
@@ -342,6 +343,7 @@ body.wk-open{padding:0}
 .wk-mic svg{display:block}
 .wk-mhead b{font-size:13.5px;font-weight:900;color:#4A4034;white-space:nowrap}
 .wk-mhead small{margin-left:auto;font-size:10px;font-weight:700;color:#A29480;white-space:nowrap}
+.wk-mhead small.wk-mnote{font-size:9.5px;color:#B76A55}
 .wk-dcell{min-height:146px;width:100%;border:0;font-family:inherit;text-align:center;cursor:pointer;min-height:146px;border-radius:18px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;background:linear-gradient(165deg,#63A374,#4B8A60);box-shadow:0 10px 18px -14px rgba(60,110,75,.7);transition:filter .15s,transform .15s}
 .wk-dcell:hover{filter:brightness(1.04)}
 .wk-dcell:active{transform:scale(.985)}
@@ -626,7 +628,7 @@ body.wk-open{padding:0}
       <button class="upd-btn" id="updBtn" data-act="update" aria-label="检查更新">
         <span class="upd-ic"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-refresh"/></svg></span>
         <span class="upd-label">检查更新</span>
-        <span class="upd-ver">v1.6.0</span>
+        <span class="upd-ver">v1.6.1</span>
       </button>
     </div>
     <div class="foot-actions">
@@ -685,7 +687,7 @@ body.wk-open{padding:0}
   </section>
 
   <footer class="wk-foot">
-    <p class="wk-legend"><span class="star">★</span> 点每一餐右上角的星星，就能把那一餐设成放纵餐；有放纵餐的那天会标成「放纵日」，那一餐不用吃规划内饮食。点格子可以修改规划内 / 规划外饮食；点左边的日期可以跳到那天的日计划。</p>
+    <p class="wk-legend"><span class="star">★</span> 点每一餐右上角的星星，就能把那一餐设成放纵餐；有放纵餐的那天会标成「放纵日」，那一餐不用吃规划内饮食。点格子可以修改规划内 / 规划外饮食；点左边的日期可以跳到那天的日计划。零食在半饿不饿的时候吃，垫一垫不容易饿过头。</p>
     <p class="wk-sub">周计划和日计划共用一份数据，改一边另一边同步 · 自动保存在这台设备上 · 导出图片可直接发到家庭群</p>
   </footer>
 </div>
@@ -749,18 +751,19 @@ body.wk-open{padding:0}
 
 /* ================= 常量 ================= */
 var LS_KEY = 'haohao-eat-v1';
-var APP_VERSION = '1.6.0';
+var APP_VERSION = '1.6.1';
 var GITHUB_REPO = 'mzyxzj/haohao-eat';
 
+var SNACK_NOTE = '半饿不饿的时候吃';
 var MEALS = [
-  { key:'breakfast', name:'早餐', icon:'ic-egg', time:'早上 7:00', accent:'#FFD36B', soft:'#FFF4D8', deep:'#B07C16',
+  { key:'breakfast', name:'早餐', icon:'ic-egg', accent:'#FFD36B', soft:'#FFF4D8', deep:'#B07C16',
     ph:'比如：鸡蛋 + 牛奶', phExtra:'比如：加一杯甜豆浆' },
-  { key:'lunch', name:'午餐', icon:'ic-riceball', time:'中午 12:00', accent:'#8CC98F', soft:'#E8F4E5', deep:'#3F8550',
+  { key:'lunch', name:'午餐', icon:'ic-riceball', accent:'#8CC98F', soft:'#E8F4E5', deep:'#3F8550',
     ph:'比如：杂粮饭 + 鸡胸肉', phExtra:'比如：多喝一碗汤' },
-  { key:'dinner', name:'晚餐', icon:'ic-bowl', time:'晚上 18:30', accent:'#A9A5E0', soft:'#EEECFB', deep:'#5C56B5',
+  { key:'dinner', name:'晚餐', icon:'ic-bowl', accent:'#A9A5E0', soft:'#EEECFB', deep:'#5C56B5',
     ph:'比如：小米粥 + 清炒时蔬', phExtra:'比如：宵夜几串烤串' },
-  { key:'snack', name:'零食', icon:'ic-strawberry', time:'嘴馋的时候', accent:'#FF9E8C', soft:'#FFEAE4', deep:'#D0624C',
-    ph:'比如：一小把坚果', phExtra:'比如：一块小蛋糕' }
+  { key:'snack', name:'零食', icon:'ic-strawberry', accent:'#FF9E8C', soft:'#FFEAE4', deep:'#D0624C',
+    ph:'比如：一小把坚果', phExtra:'比如：一块小蛋糕', note: SNACK_NOTE }
 ];
 
 var CHEERS = [
@@ -788,10 +791,10 @@ var WEEK = ['周日','周一','周二','周三','周四','周五','周六'];
 
 /* ================= 一周家庭饮食计划 · 基础数据 ================= */
 var WK_MEALS = [
-  { key:'breakfast', name:'早餐', time:'7:00–9:00', color:'#E8A336', soft:'#FBF0D9' },
-  { key:'lunch',     name:'午餐', time:'11:30–13:00', color:'#4E9763', soft:'#E6F2E8' },
-  { key:'dinner',    name:'晚餐', time:'17:30–19:00', color:'#7E77C4', soft:'#ECEAF9' },
-  { key:'snack',     name:'加餐', time:'15:00 左右',   color:'#E07E84', soft:'#FBEDEE' }
+  { key:'breakfast', name:'早餐', color:'#E8A336', soft:'#FBF0D9' },
+  { key:'lunch',     name:'午餐', color:'#4E9763', soft:'#E6F2E8' },
+  { key:'dinner',    name:'晚餐', color:'#7E77C4', soft:'#ECEAF9' },
+  { key:'snack',     name:'零食', color:'#E07E84', soft:'#FBEDEE', note: SNACK_NOTE }
 ];
 var WK_DAYS = [
   { key:'mon', name:'周一' }, { key:'tue', name:'周二' }, { key:'wed', name:'周三' }, { key:'thu', name:'周四' },
@@ -1227,13 +1230,13 @@ function renderMeals(){
     var planArr = arr.filter(function(i){ return itemKind(i) === 'plan'; });
     var extraArr = arr.filter(function(i){ return itemKind(i) === 'extra'; });
     var pd = planArr.filter(function(i){ return i.status === 'done'; }).length;
-    var meta;
+    var meta = m.note ? '<span class="meal-note">' + m.note + '</span>' : '';
     if(freeMeal){
-      meta = m.time + ' · 放纵餐' + (extraArr.length ? ' · 规划外 ' + extraArr.length + ' 项' : '');
+      meta += (meta ? ' · ' : '') + '放纵餐' + (extraArr.length ? ' · 规划外 ' + extraArr.length + ' 项' : '');
     } else if(!arr.length){
-      meta = m.time + ' · 还没计划';
+      meta += (meta ? ' · ' : '') + '还没计划';
     } else {
-      meta = m.time + ' · ' + (planArr.length ? '规划内 ' + pd + '/' + planArr.length : '没有规划内');
+      meta += (meta ? ' · ' : '') + (planArr.length ? '规划内 ' + pd + '/' + planArr.length : '没有规划内');
       if(extraArr.length) meta += ' · 规划外 ' + extraArr.length + ' 项';
     }
 
@@ -2073,7 +2076,8 @@ function wkRenderBoard(){
   WK_MEALS.forEach(function(m){
     html += '<div class="wk-mhead" style="--c:' + m.color + ';--s:' + m.soft + '">'
       + '<span class="wk-mic">' + wkMealIcon(m.key) + '</span>'
-      + '<b>' + m.name + '</b><small>' + m.time + '</small></div>';
+      + '<b>' + m.name + '</b>'
+      + (m.note ? '<small class="wk-mnote">' + m.note + '</small>' : '') + '</div>';
   });
   html += '</div>';
 
@@ -2514,8 +2518,10 @@ function wkDrawPoster(scale){
     wkDrawMealGlyph(c, m, x + 29, 259);
     wkSetFont(c, 17.5, 900); c.fillStyle = WK_C.ink; c.textAlign = 'left';
     c.fillText(m.name, x + 52, 265);
-    wkSetFont(c, 12, 600); c.fillStyle = '#91836F'; c.textAlign = 'right';
-    c.fillText(m.time, x + WK_MEAL_COL_W - 14, 264);
+    if(m.note){
+      wkSetFont(c, 11.5, 700); c.fillStyle = '#B76A55'; c.textAlign = 'right';
+      c.fillText(m.note, x + WK_MEAL_COL_W - 14, 264, WK_MEAL_COL_W - 52 - 86);
+    }
     c.textAlign = 'left';
   });
 
