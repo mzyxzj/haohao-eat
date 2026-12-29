@@ -430,6 +430,150 @@ body.wk-open{padding:0}
   .wk-modal.export .wk-modal-foot .wk-btn{flex:1}
 }
 
+/* ---------- 小金库 & 每周复盘 ---------- */
+.wk-bar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wk-limit{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#8D7E6B;background:#FFF7E8;border:1.5px solid #F0E2CA;border-radius:999px;padding:3px 8px}
+.wk-limit b{min-width:16px;text-align:center;font-size:13px;font-weight:900;color:#B07C16;line-height:1}
+.wk-limit-btn{width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid #EBDCC4;color:#A48B63;font-size:15px;font-weight:900;line-height:1;display:grid;place-items:center}
+.wk-limit-btn:active{transform:scale(.92)}
+.wk-free-sum.over{background:#FFEDE4;border-color:#F3C3AD;color:#B4532F}
+.wk-over-btn{flex:none;font-size:11px;font-weight:900;color:#fff;background:#D9754F;border-radius:999px;padding:5px 9px;line-height:1;white-space:nowrap}
+.wk-over-btn:active{transform:scale(.96)}
+.fk-app{max-width:760px}
+.fk-title{font-size:25px;font-weight:900;color:var(--ink);letter-spacing:.4px;line-height:1.2;padding:2px 0}
+.fk-sum{padding:17px 18px 14px;margin-bottom:14px}
+.fk-sum-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.fk-sum-cap{font-size:11.5px;font-weight:800;letter-spacing:1px;color:#A99A86}
+.fk-sum-pct{font-size:30px;font-weight:900;color:var(--green-deep);line-height:1}
+.fk-sum-pct small{font-size:14px;font-weight:800;margin-left:1px}
+.fk-sum .bar{margin:11px 0 12px;height:12px}
+.fk-sum .bar i{background:linear-gradient(90deg,#B6DFAA,#6DB07E)}
+.fk-sum-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fk-sum-nums div{min-width:0}
+.fk-sum-nums span{display:block;font-size:10.5px;font-weight:800;color:#B0A08C;margin-bottom:2px}
+.fk-sum-nums b{font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:.2px;white-space:nowrap}
+.fk-sum-nums div:last-child b{color:#B0763A}
+.fk-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 4px 9px}
+.fk-section-head h2{font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:.3px}
+.fk-add-mini{background:#EAF4EA;color:#3F7E52;border-color:#D2E7D5}
+.fk-list{display:flex;flex-direction:column;gap:11px;margin-bottom:16px}
+.fk-goal{padding:14px 15px 12px;border-radius:20px}
+.fk-goal-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.fk-goal-head h3{margin:0;font-size:16px;font-weight:900;color:var(--ink);letter-spacing:.2px;min-width:0;word-break:break-word}
+.fk-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:900;line-height:1.6;padding:0 7px;border-radius:999px;white-space:nowrap;letter-spacing:.3px}
+.fk-badge.sanya{background:#FFF1D6;color:#A8771A;border:1px solid #F0D9A8}
+.fk-badge.next{background:#EAF4EA;color:#3F7E52;border:1px solid #D2E7D5}
+.fk-goal-acts{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+.fk-goal-acts .mini-btn{padding:5px 9px;font-size:11px}
+.fk-prog-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:10px}
+.fk-amt b{font-size:19px;font-weight:900;color:var(--ink);letter-spacing:.2px}
+.fk-amt span{font-size:12px;font-weight:700;color:#A99A86;margin-left:3px}
+.fk-pct{font-size:14px;font-weight:900;color:var(--green-deep);flex:none}
+.fk-pct.full{color:#C79325}
+.fk-track{margin:7px 0 9px;height:11px;background:#F3EBDD}
+.fk-track i{background:linear-gradient(90deg,#FFD88A,#E9A62F)}
+.fk-goal[data-type="next"] .fk-track i{background:linear-gradient(90deg,#B6DFAA,#7CB98A)}
+.fk-goal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fk-goal-foot .fk-meta{font-size:11.5px;font-weight:700;color:#A79882;line-height:1.5}
+.fk-goal-foot .fk-meta b{color:#C08A3A;font-weight:800}
+.fk-deposit{font-size:12px;font-weight:900;color:#fff;background:linear-gradient(160deg,#68A97A,#4C8D61);border-radius:999px;padding:8px 13px;box-shadow:0 9px 16px -12px rgba(60,120,80,.85);white-space:nowrap}
+.fk-deposit:active{transform:scale(.97)}
+.fk-empty{margin:8px 2px 4px;font-size:12.5px;font-weight:700;color:#A99A86;line-height:1.6}
+.fk-weight,.fk-review{padding:15px 15px 13px;margin-bottom:14px}
+.fk-sec-head{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.fk-sec-head .meal-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#EEF6FB;flex:none}
+.fk-sec-head h2{margin:0;font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:.2px}
+.fk-sec-sub{margin:2px 0 0;font-size:11px;font-weight:700;color:#AE9F8A;line-height:1.45}
+.fk-sec-head .mini-btn{margin-left:auto;flex:none}
+.fk-goal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:11px}
+.fk-goal-stats div{background:#FBF5EA;border:1.5px solid #F1E6D4;border-radius:13px;padding:7px 9px;min-width:0}
+.fk-goal-stats span{display:block;font-size:10px;font-weight:800;color:#B0A08C;margin-bottom:2px}
+.fk-goal-stats b{font-size:14px;font-weight:900;color:var(--ink);white-space:nowrap}
+.fk-weight .fk-prog-top{margin-top:0}
+.fk-weight .fk-prog-top b{font-size:17px;font-weight:900;color:var(--green-deep)}
+.fk-weight .fk-prog-top span{font-size:11.5px;font-weight:700;color:#A99A86}
+.fk-goal-line{margin:9px 0 0;font-size:12.5px;font-weight:700;color:#7B6C58;line-height:1.55}
+.fk-eta{margin-top:8px;font-size:11.5px;font-weight:800;color:#4E8F60;background:#EEF6EE;border:1px solid #D5E8D7;border-radius:10px;padding:7px 10px;line-height:1.5}
+.fk-eta.muted{color:#A08F79;background:#FAF4E9;border-color:#EFE3CF}
+.fk-eta.ok{color:#8A5A12;background:#FFF3D3;border-color:#EDCB82}
+.fk-rev-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fk-rev-head h2{margin:0;font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:.2px}
+.fk-rev-nav{display:inline-flex;align-items:center;gap:5px;background:#F7EDDD;border:1.5px solid #EFE3D1;border-radius:999px;padding:3px 5px;font-size:11.5px;font-weight:800;color:#8D7E6B}
+.fk-rev-nav button{width:24px;height:24px;border-radius:50%;background:#fff;color:#8D7E6B;font-size:15px;font-weight:900;line-height:1;display:grid;place-items:center}
+.fk-rev-nav button[disabled]{opacity:.35;pointer-events:none}
+.fk-rev-nav span{min-width:86px;text-align:center;white-space:nowrap}
+.fk-sunday{display:flex;align-items:center;gap:7px;background:var(--wk-gold-soft);border:1.5px dashed var(--wk-gold-line);color:var(--wk-gold-dark);border-radius:12px;padding:8px 11px;font-size:12px;font-weight:800;line-height:1.5;margin-bottom:10px}
+.fk-sunday svg{flex:none}
+.fk-rev-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:11px}
+.fk-rev-stat{background:#FBF5EA;border:1.5px solid #F1E6D4;border-radius:14px;padding:9px 10px;min-width:0}
+.fk-rev-stat span{display:block;font-size:10px;font-weight:800;color:#B0A08C;margin-bottom:3px}
+.fk-rev-stat b{display:block;font-size:16.5px;font-weight:900;color:var(--ink);line-height:1.2;white-space:nowrap}
+.fk-rev-stat small{display:block;margin-top:3px;font-size:10px;font-weight:800;color:#A99A86;line-height:1.35}
+.fk-rev-stat small.down{color:#4E8F60}
+.fk-rev-stat small.up{color:#C2803F}
+.fk-rev-stat small.warn{color:#B4532F}
+.fk-rev-goals{display:flex;flex-direction:column;gap:7px;margin:2px 0 12px}
+.fk-rev-goal{display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:9px}
+.fk-rev-goal span{font-size:12px;font-weight:800;color:#6F6150;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fk-rev-goal em{font-style:normal;font-size:11.5px;font-weight:900;color:#7A6A56;white-space:nowrap}
+.fk-rev-goal .fk-mini{height:8px;border-radius:999px;background:#F3EBDE;overflow:hidden}
+.fk-rev-goal .fk-mini i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFD88A,#E9A62F)}
+.fk-rev-goal.next .fk-mini i{background:linear-gradient(90deg,#B6DFAA,#7CB98A)}
+.fk-rev-note label{display:block;font-size:11.5px;font-weight:800;color:#8D7E6B;margin:0 2px 5px}
+.fk-rev-note textarea{width:100%;min-height:64px;resize:vertical;border:1.5px solid #E6D8C1;border-radius:13px;padding:9px 12px;font-size:13px;line-height:1.65;font-weight:600;color:var(--ink);background:#FFFBF3;outline:none;display:block;font-family:inherit}
+.fk-rev-note textarea:focus{border-color:var(--wk-green);box-shadow:0 0 0 3px rgba(92,154,108,.14)}
+.fk-rev-entries{margin:10px 0 0;display:flex;flex-direction:column;gap:5px}
+.fk-rev-entry{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:#8D7E6B;line-height:1.5}
+.fk-rev-entry i{font-style:normal;flex:none;font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:999px;background:#F3EADB;color:#9C8B73}
+.fk-rev-entry.k-free i{background:#FFF0E8;color:#C4694A}
+.fk-rev-entry.k-weekly i{background:#EAF4EA;color:#4E8F60}
+.fk-rev-entry b{margin-left:auto;color:#4E8F60;font-weight:900;flex:none}
+.fk-rev-entries .fk-more-entry{font-size:11px;font-weight:700;color:#B3A491}
+.fk-rev-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fk-rev-actions .wk-btn{flex:1;min-width:120px}
+.fk-form{display:flex;flex-direction:column;gap:11px}
+.fk-field label{display:block;font-size:11.5px;font-weight:800;color:#8D7E6B;margin:0 2px 5px}
+.fk-field input{width:100%;height:42px;border:1.5px solid #E6D8C1;border-radius:13px;padding:0 12px;font-size:14px;font-weight:700;color:var(--ink);background:#FFFBF3;outline:none}
+.fk-field input:focus{border-color:var(--wk-green);box-shadow:0 0 0 3px rgba(92,154,108,.14)}
+.fk-field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fk-money{display:flex;align-items:center;border:1.5px solid #E6D8C1;border-radius:13px;background:#FFFBF3;padding-left:11px;transition:.15s}
+.fk-money:focus-within{border-color:var(--wk-green);box-shadow:0 0 0 3px rgba(92,154,108,.14)}
+.fk-money span{font-size:14px;font-weight:900;color:#A99A86;flex:none}
+.fk-money input{border:0;background:transparent;height:40px;box-shadow:none !important;padding-left:4px}
+.fk-money.big input{height:48px;font-size:22px;font-weight:900}
+.fk-money.big span{font-size:18px}
+.fk-presets{display:flex;flex-wrap:wrap;gap:6px}
+.fk-presets button{font-size:12px;font-weight:800;color:#7D6E5A;background:#FBF3E5;border:1.5px solid #EFE2CC;border-radius:999px;padding:6px 11px;line-height:1.2}
+.fk-presets button.on{background:#EAF4EA;border-color:#BFDCC4;color:#3F7E52}
+.fk-quick{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.fk-quick button{font-size:11.5px;font-weight:800;color:#8D7E6B;background:#FBF3E5;border:1.5px solid #EFE2CC;border-radius:999px;padding:6px 11px;line-height:1.2}
+.fk-quick button:active{transform:scale(.97)}
+.fk-fund-pick{display:flex;flex-wrap:wrap;gap:7px}
+.fk-fund-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 11px;border-radius:13px;background:#FFFBF3;border:1.5px solid #EADCC6;text-align:left;transition:.15s;min-width:0}
+.fk-fund-opt b{font-size:12.5px;font-weight:900;color:#5E5140;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fk-fund-opt span{font-size:10px;font-weight:700;color:#A99A86;white-space:nowrap}
+.fk-fund-opt.on{background:#EAF4EA;border-color:#9DC9A6;box-shadow:0 0 0 2px rgba(92,154,108,.12)}
+.fk-fund-opt.on b{color:#2F6B44}
+.fk-ledger-tip{background:#FFF3E3;border:1.5px dashed #E8BE8E;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:700;color:#9A5B28;line-height:1.55;margin-bottom:11px}
+.fk-ledger-tip[hidden]{display:none}
+.fk-del-btn{color:#C4694A;background:#FFF0E8}
+.fk-del-btn[hidden]{display:none}
+.w-tabs{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#F5EBDC;border:1.5px solid #EDDFC9;margin:2px 0 8px}
+.w-tabs button{font-size:11.5px;font-weight:800;line-height:1.2;padding:5px 11px;border-radius:999px;color:#9C8D7B;white-space:nowrap;transition:.15s}
+.w-tabs button.on{background:#fff;color:#3F7E55;box-shadow:0 3px 8px -4px rgba(120,90,60,.45)}
+@media (max-width:760px){
+  .fk-title{font-size:21px}
+  .fk-sum-nums b{font-size:13.5px}
+  .fk-rev-stat b{font-size:14.5px}
+  .fk-rev-goal{grid-template-columns:78px minmax(0,1fr) auto}
+}
+@media (max-width:400px){
+  .fk-sum-nums b{font-size:12.5px}
+  .fk-rev-stats{gap:6px}
+  .fk-rev-stat{padding:8px 7px}
+  .fk-rev-stat b{font-size:13px}
+}
+
 /* ---------- toast & confetti ---------- */
 #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom, 0px));transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#4A4038;color:#FFFBF3;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:7px;box-shadow:0 16px 32px -14px rgba(74,64,56,.65);transition:opacity .25s,transform .25s;z-index:99;max-width:88vw;width:max-content;text-align:left}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -554,6 +698,20 @@ body.wk-open{padding:0}
     <circle cx="9" cy="10" r="1.6" fill="currentColor"/>
     <path d="M4.5 17l4.6-4.2 3.4 3 2.6-2.3 4.4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
+  <symbol id="ic-coin" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M8.8 8.2L12 11.6l3.2-3.4M12 11.6V17M8.9 12.7h6.2M8.9 15h6.2" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-pig" viewBox="0 0 24 24">
+    <path d="M4 13.2C4 10 6.9 8 10.4 8h3.2c3.5 0 6.4 2 6.4 5 0 1.5-.8 2.8-2.1 3.6L18.4 19h-2.5l-.7-1.4c-.8.2-1.7.4-2.6.4h-2.4c-.9 0-1.7-.1-2.5-.4L7 19H4.6l.5-2.5C4.4 15.6 4 14.5 4 13.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+    <circle cx="9" cy="12.6" r="1.15" fill="currentColor"/>
+    <path d="M14.8 8.2l1.3-2.4M12.6 8V9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+  </symbol>
   <symbol id="ic-cal" viewBox="0 0 24 24">
     <rect x="3.5" y="5" width="17" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
     <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -579,9 +737,10 @@ body.wk-open{padding:0}
       <h1>好好吃饭</h1>
       <div class="tagline">eat well · live soft</div>
     </div>
-    <div class="view-switch" role="group" aria-label="切换日计划与周计划">
+    <div class="view-switch" role="group" aria-label="切换日计划、周计划与小金库">
       <button type="button" class="on" data-act="view-day" aria-pressed="true">日计划</button>
       <button type="button" data-act="view-week" aria-pressed="false">周计划</button>
+      <button type="button" data-act="view-funds" aria-pressed="false">小金库</button>
     </div>
   </header>
 
@@ -628,7 +787,7 @@ body.wk-open{padding:0}
       <button class="upd-btn" id="updBtn" data-act="update" aria-label="检查更新">
         <span class="upd-ic"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-refresh"/></svg></span>
         <span class="upd-label">检查更新</span>
-        <span class="upd-ver">v1.6.2</span>
+        <span class="upd-ver">v1.7.0</span>
       </button>
     </div>
     <div class="foot-actions">
@@ -650,9 +809,10 @@ body.wk-open{padding:0}
       </div>
     </div>
     <div class="wk-top-actions">
-      <div class="view-switch" role="group" aria-label="切换日计划与周计划">
+      <div class="view-switch" role="group" aria-label="切换日计划、周计划与小金库">
         <button type="button" data-act="view-day" aria-pressed="false">日计划</button>
         <button type="button" class="on" data-act="view-week" aria-pressed="true">周计划</button>
+        <button type="button" data-act="view-funds" aria-pressed="false">小金库</button>
       </div>
       <button type="button" class="wk-btn ghost" data-act="wk-reset">恢复示例</button>
       <button type="button" class="wk-btn primary" data-act="wk-export">
@@ -678,7 +838,16 @@ body.wk-open{padding:0}
         <div class="wk-range" id="wkRange">—</div>
         <button type="button" class="wk-nav-btn" data-act="wk-next" aria-label="下一周">›</button>
       </div>
-      <span class="wk-note">日期可切换 · 和日计划同一份数据</span>
+      <div class="wk-bar-right">
+        <div class="wk-limit" role="group" aria-label="每周放纵餐上限">
+          <span>每周上限</span>
+          <button type="button" class="wk-limit-btn" data-act="wk-limit-dec" aria-label="减少每周放纵餐上限">−</button>
+          <b id="wkLimitVal">1</b>
+          <button type="button" class="wk-limit-btn" data-act="wk-limit-inc" aria-label="增加每周放纵餐上限">+</button>
+          <span>次</span>
+        </div>
+        <span class="wk-note">日期可切换 · 和日计划同一份数据</span>
+      </div>
     </div>
     <div class="wk-board-wrap">
       <div class="wk-board" id="wkBoard"></div>
@@ -690,6 +859,132 @@ body.wk-open{padding:0}
     <p class="wk-legend"><span class="star">★</span> 点每一餐右上角的星星，就能把那一餐设成放纵餐；有放纵餐的那天会标成「放纵日」，那一餐不用吃规划内饮食。点格子可以修改规划内 / 规划外饮食；点左边的日期可以跳到那天的日计划。早餐、午餐、晚餐都在半饿不饿的时候吃，垫一垫不容易饿过头。</p>
     <p class="wk-sub">周计划和日计划共用一份数据，改一边另一边同步 · 自动保存在这台设备上 · 导出图片可直接发到家庭群</p>
   </footer>
+</div>
+
+<!-- ============ 小金库 · 资金目标与每周复盘 ============ -->
+<div class="wk-app fk-app" id="fundsView" hidden>
+  <header class="wk-top">
+    <div class="wk-brand">
+      <button type="button" class="wk-back" data-act="view-day" aria-label="返回每日计划"><svg class="ic" width="18" height="18"><use href="#ic-left"/></svg></button>
+      <div class="wk-brand-text">
+        <div class="wk-kicker">SAVINGS &amp; REVIEW · 小金库</div>
+        <div class="fk-title">先存后花，慢慢变富</div>
+      </div>
+    </div>
+    <div class="wk-top-actions">
+      <div class="view-switch" role="group" aria-label="切换日计划、周计划与小金库">
+        <button type="button" data-act="view-day" aria-pressed="false">日计划</button>
+        <button type="button" data-act="view-week" aria-pressed="false">周计划</button>
+        <button type="button" class="on" data-act="view-funds" aria-pressed="true">小金库</button>
+      </div>
+      <button type="button" class="wk-btn primary" data-act="ledger-open">
+        <svg class="ic" width="16" height="16" aria-hidden="true"><use href="#ic-plus"/></svg>
+        <span>记一笔</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="wk-rule">
+    <span class="wk-rule-ic" aria-hidden="true"><svg class="ic" width="20" height="20"><use href="#ic-coin"/></svg></span>
+    <div class="wk-rule-text">
+      <b>每周存一点，先存后花</b>
+      <p>每周固定存 300，放纵餐省下的差额也记进来；想吃放纵餐时，先把省下的钱转存进小金库，再安心享受～</p>
+    </div>
+  </section>
+
+  <section class="card fk-sum" id="fkSummary" aria-label="资金总览"></section>
+
+  <div class="fk-section-head">
+    <h2>资金目标</h2>
+    <button type="button" class="mini-btn fk-add-mini" data-act="fund-add">＋ 添加目标</button>
+  </div>
+  <section class="fk-list" id="fkList" aria-label="资金目标列表"></section>
+
+  <section class="wk-card fk-weight" id="fkWeight" aria-label="体重达标进度"></section>
+  <section class="wk-card fk-review" id="fkReview" aria-label="每周复盘"></section>
+
+  <footer class="wk-foot">
+    <p class="wk-legend">小金库的目标和每周复盘会和饮食、体重一起存进备份，换手机用「导出备份 / 导入备份」就能带走。</p>
+    <p class="wk-sub">先存后花 · 每周日花 1 分钟复盘 · 数据只保存在这台设备上</p>
+  </footer>
+</div>
+
+<!-- 添加 / 编辑资金目标 -->
+<div class="wk-mask" id="fundMask" hidden>
+  <div class="wk-modal" role="dialog" aria-modal="true" aria-labelledby="fundFormTitle">
+    <div class="wk-modal-head">
+      <div>
+        <h3 id="fundFormTitle">添加资金目标</h3>
+        <p id="fundFormSub">下一笔想存什么？选一个，或者自己写</p>
+      </div>
+      <button type="button" class="wk-icon-btn" data-act="fund-cancel" aria-label="关闭">×</button>
+    </div>
+    <div class="fk-form">
+      <div class="fk-field" id="fundPresetRow">
+        <label>下一笔</label>
+        <div class="fk-presets" id="fundPresets"></div>
+      </div>
+      <div class="fk-field">
+        <label for="fundName">名称</label>
+        <input id="fundName" maxlength="12" placeholder="例如：应急金" autocomplete="off">
+      </div>
+      <div class="fk-field-row">
+        <div class="fk-field">
+          <label for="fundTarget">目标金额</label>
+          <div class="fk-money"><span>¥</span><input id="fundTarget" type="number" step="100" min="0" inputmode="numeric" placeholder="5000"></div>
+        </div>
+        <div class="fk-field">
+          <label for="fundWeekly">每周存</label>
+          <div class="fk-money"><span>¥</span><input id="fundWeekly" type="number" step="50" min="0" inputmode="numeric" placeholder="300"></div>
+        </div>
+      </div>
+      <div class="fk-field" id="fundStartRow">
+        <label for="fundStart">已经存了多少（可选）</label>
+        <div class="fk-money"><span>¥</span><input id="fundStart" type="number" step="100" min="0" inputmode="numeric" placeholder="0"></div>
+      </div>
+    </div>
+    <div class="wk-modal-foot">
+      <button type="button" class="wk-btn ghost fk-del-btn" id="fundDelete" data-act="fund-delete" hidden>删除</button>
+      <div class="wk-grow"></div>
+      <button type="button" class="wk-btn ghost" data-act="fund-cancel">取消</button>
+      <button type="button" class="wk-btn primary" data-act="fund-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 记账入账 -->
+<div class="wk-mask" id="ledgerMask" hidden>
+  <div class="wk-modal" role="dialog" aria-modal="true" aria-labelledby="ledgerTitle">
+    <div class="wk-modal-head">
+      <div>
+        <h3 id="ledgerTitle">记一笔存入</h3>
+        <p id="ledgerSub">每周存一点，慢慢来～</p>
+      </div>
+      <button type="button" class="wk-icon-btn" data-act="ledger-close" aria-label="关闭">×</button>
+    </div>
+    <div class="fk-ledger-tip" id="ledgerTip" hidden></div>
+    <div class="fk-field">
+      <label>存进哪个目标</label>
+      <div class="fk-fund-pick" id="ledgerFunds"></div>
+    </div>
+    <div class="fk-field">
+      <label for="ledgerAmt">金额</label>
+      <div class="fk-money big"><span>¥</span><input id="ledgerAmt" type="number" step="1" min="0.01" inputmode="decimal" placeholder="300"></div>
+      <div class="fk-quick">
+        <button type="button" data-act="ledger-quick" data-quick="weekly">每周存 ¥300</button>
+        <button type="button" data-act="ledger-quick" data-quick="free">放纵餐省下的差额</button>
+      </div>
+    </div>
+    <div class="fk-field">
+      <label for="ledgerNote">备注（可选）</label>
+      <input id="ledgerNote" maxlength="24" placeholder="例如：这周少喝一杯奶茶" autocomplete="off">
+    </div>
+    <div class="wk-modal-foot">
+      <button type="button" class="wk-btn ghost" data-act="ledger-close">先不记</button>
+      <div class="wk-grow"></div>
+      <button type="button" class="wk-btn primary" data-act="ledger-save">存进去</button>
+    </div>
+  </div>
 </div>
 
 <!-- 编辑基础饮食 -->
@@ -751,7 +1046,7 @@ body.wk-open{padding:0}
 
 /* ================= 常量 ================= */
 var LS_KEY = 'haohao-eat-v1';
-var APP_VERSION = '1.6.2';
+var APP_VERSION = '1.7.0';
 var GITHUB_REPO = 'mzyxzj/haohao-eat';
 
 var MEAL_NOTE = '半饿不饿的时候吃';
@@ -865,7 +1160,7 @@ function wkDefaultWeekStart(){
   return wkISO(wkMondayOf(new Date()));
 }
 function wkDefaultWeekly(){
-  return { title: '我家的一周基础饮食计划', weekStart: wkDefaultWeekStart(), free: {}, v: 2 };
+  return { title: '我家的一周基础饮食计划', weekStart: wkDefaultWeekStart(), free: {}, freeLimit: 1, v: 2 };
 }
 function normalizeWeekly(raw){
   var st = wkDefaultWeekly();
@@ -886,6 +1181,8 @@ function normalizeWeekly(raw){
       }
     });
   }
+  var lim = parseInt(raw.freeLimit, 10);
+  st.freeLimit = (isFinite(lim) && lim >= 1 && lim <= 7) ? lim : 1;
   return st;
 }
 function wkMakeItem(text, kind){
@@ -961,6 +1258,105 @@ function blankPlan(){ return { breakfast:[], lunch:[], dinner:[], snack:[] }; }
 function itemKind(it){ return (it && it.kind === 'extra') ? 'extra' : 'plan'; }
 function isFreeOn(dateKey, meal){ return !!(state.weekly && state.weekly.free && state.weekly.free[dateKey + '|' + meal]); }
 
+/* ================= 小金库 / 复盘 数据模型 ================= */
+var NEXT_PRESETS = ['应急金', '体检健身', '下次旅行', '给父母家用'];
+var FUND_KIND_LABEL = { weekly: '每周存', free: '放纵餐转存', manual: '手动入账' };
+
+function toMoney(v, def){
+  var n = Number(v);
+  if(!isFinite(n) || n < 0) n = def || 0;
+  return Math.round(n * 100) / 100;
+}
+function fmtMoney(n){
+  n = Number(n) || 0;
+  var rounded = Math.round(n * 100) / 100;
+  var s = (Math.round(rounded * 100) % 100 === 0) ? String(Math.round(rounded)) : rounded.toFixed(2).replace(/0$/, '');
+  return '¥' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function defaultFunds(){
+  var d = todayKey();
+  return [
+    { id: newId(), name: '三亚基金', type: 'sanya', targetAmount: 6000, currentAmount: 0, weeklyDeposit: 300, createdAt: d },
+    { id: newId(), name: '应急金', type: 'next', targetAmount: 3000, currentAmount: 0, weeklyDeposit: 300, createdAt: d }
+  ];
+}
+function normalizeFunds(raw){
+  var out = [], seenSanya = false;
+  if(Array.isArray(raw)){
+    raw.forEach(function(f){
+      if(!f || typeof f !== 'object') return;
+      var type = (f.type === 'sanya' && !seenSanya) ? 'sanya' : 'next';
+      if(type === 'sanya') seenSanya = true;
+      var name = String(f.name || '').trim().slice(0, 12) || (type === 'sanya' ? '三亚基金' : '下一笔');
+      out.push({
+        id: (typeof f.id === 'string' && f.id) ? f.id : newId(),
+        name: name,
+        type: type,
+        targetAmount: toMoney(f.targetAmount, 0),
+        currentAmount: toMoney(f.currentAmount, 0),
+        weeklyDeposit: toMoney(f.weeklyDeposit, 300),
+        createdAt: (typeof f.createdAt === 'string' && f.createdAt) ? f.createdAt : todayKey()
+      });
+    });
+  }
+  if(!out.length) return defaultFunds();
+  if(!seenSanya){
+    out.unshift({ id: newId(), name: '三亚基金', type: 'sanya', targetAmount: 6000, currentAmount: 0, weeklyDeposit: 300, createdAt: todayKey() });
+  }
+  return out;
+}
+function normalizeWeights(raw){
+  var out = {};
+  if(raw && typeof raw === 'object'){
+    Object.keys(raw).forEach(function(k){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var v = raw[k];
+      var kg = (v && typeof v === 'object') ? Number(v.kg) : Number(v);
+      if(!isFinite(kg) || kg <= 0) return;
+      out[k] = {
+        kg: Math.round(kg * 10) / 10,
+        member: (v && typeof v === 'object' && typeof v.member === 'string' && v.member) ? v.member : 'me'
+      };
+    });
+  }
+  return out;
+}
+function normalizeWeekReviews(raw){
+  var out = [];
+  if(!Array.isArray(raw)) return out;
+  raw.forEach(function(r){
+    if(!r || typeof r !== 'object') return;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(r.weekStart || ''))) return;
+    var wa = (typeof r.weightWeWeeklyAvg === 'number') ? r.weightWeWeeklyAvg
+      : (typeof r.weightWeeklyAvg === 'number' ? r.weightWeeklyAvg : null);
+    out.push({
+      weekStart: r.weekStart,
+      deposited: toMoney(r.deposited, 0),
+      weightWeWeeklyAvg: (wa == null || !isFinite(wa)) ? null : Math.round(wa * 10) / 10,
+      note: String(r.note || '').slice(0, 200)
+    });
+  });
+  return out;
+}
+function normalizeLedgers(raw){
+  var out = [];
+  if(!Array.isArray(raw)) return out;
+  raw.forEach(function(e){
+    if(!e || typeof e !== 'object') return;
+    out.push({
+      id: (typeof e.id === 'string' && e.id) ? e.id : newId(),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(e.date || '')) ? e.date : todayKey(),
+      weekStart: /^\d{4}-\d{2}-\d{2}$/.test(String(e.weekStart || '')) ? e.weekStart : '',
+      fundId: typeof e.fundId === 'string' ? e.fundId : '',
+      fundName: typeof e.fundName === 'string' ? e.fundName.slice(0, 12) : '',
+      amount: toMoney(e.amount, 0),
+      kind: (e.kind === 'weekly' || e.kind === 'free') ? e.kind : 'manual',
+      note: String(e.note || '').slice(0, 24)
+    });
+  });
+  return out;
+}
+
 function loadState(){
   try{
     var raw = localStorage.getItem(LS_KEY);
@@ -969,9 +1365,12 @@ function loadState(){
       if(s && s.plans){
         var st = {
           plans: s.plans,
-          weights: s.weights || {},
+          weights: normalizeWeights(s.weights),
           goal: (typeof s.goal === 'number') ? s.goal : null,
-          weekly: normalizeWeekly(s.weekly)
+          weekly: normalizeWeekly(s.weekly),
+          funds: normalizeFunds(s.funds),
+          weekReviews: normalizeWeekReviews(s.weekReviews),
+          ledgers: normalizeLedgers(s.ledgers)
         };
         wkMigrateLegacy(s.weekly, st);
         try{ localStorage.setItem(LS_KEY, JSON.stringify(st)); }catch(e){}
@@ -979,7 +1378,10 @@ function loadState(){
       }
     }
   }catch(e){}
-  var fresh = { plans:{}, weights:{}, goal:null, weekly: normalizeWeekly(null) };
+  var fresh = {
+    plans:{}, weights:{}, goal:null, weekly: normalizeWeekly(null),
+    funds: defaultFunds(), weekReviews: [], ledgers: []
+  };
   wkSeedDefaults(fresh, fresh.weekly.weekStart, { resetFree: true });
   try{ localStorage.setItem(LS_KEY, JSON.stringify(fresh)); }catch(e){}
   return fresh;
@@ -1077,6 +1479,7 @@ var addDraft = {};
 var addKind = {};
 function addKindOf(slot){ return addKind[slot] === 'extra' ? 'extra' : 'plan'; }
 var goalOpen = false;
+var weightChartMode = 'daily';
 var focusTarget = null;
 var justLit = [];
 
@@ -1363,6 +1766,71 @@ function chartHTML(){
     + '</div>';
 }
 
+function chartWeeklyHTML(){
+  var series = weightWeeklySeries();
+  if(!series.length){
+    return '<div class="chart-empty">'+icon('ic-scale',46)+'<p>还没有记录，记下第一笔吧～</p></div>';
+  }
+  var pts = series.slice(-12).map(function(w){ return { k: w.weekStart, v: w.avg, n: w.n }; });
+  var n = pts.length;
+  var W = 340, H = (n === 1 ? 100 : 150), PL = 18, PR = 18, PT = (n === 1 ? 26 : 28), PB = 22;
+  var min = Math.min.apply(null, pts.map(function(p){ return p.v; }));
+  var max = Math.max.apply(null, pts.map(function(p){ return p.v; }));
+  var goal = state.goal;
+  if(goal != null){ min = Math.min(min, goal); max = Math.max(max, goal); }
+  if(max - min < 0.8){ var mid = (max + min) / 2; min = mid - 0.5; max = mid + 0.5; }
+  else { var pd = (max - min) * 0.2; min -= pd; max += pd; }
+
+  function X(i){ return n === 1 ? W/2 : PL + i * (W - PL - PR) / (n - 1); }
+  function Y(v){ return PT + (max - v) / (max - min) * (H - PT - PB); }
+
+  var grid = '';
+  [0.25, 0.5, 0.75].forEach(function(t){
+    var y = PT + t * (H - PT - PB);
+    grid += '<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y+'" y2="'+y+'" stroke="#F1E6D6" stroke-width="1" stroke-dasharray="3 5"/>';
+  });
+
+  var line = '', area = '';
+  if(n > 1){
+    var d = 'M'+X(0).toFixed(1)+','+Y(pts[0].v).toFixed(1);
+    for(var i=1;i<n;i++){
+      var cx = ((X(i-1)+X(i))/2).toFixed(1);
+      d += ' C'+cx+','+Y(pts[i-1].v).toFixed(1)+' '+cx+','+Y(pts[i].v).toFixed(1)+' '+X(i).toFixed(1)+','+Y(pts[i].v).toFixed(1);
+    }
+    area = '<path d="'+d+' L'+X(n-1).toFixed(1)+','+(H-PB)+' L'+X(0).toFixed(1)+','+(H-PB)+' Z" fill="url(#wgradw)"/>';
+    line = '<path d="'+d+'" fill="none" stroke="#7CB98A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+
+  var dots = '';
+  pts.forEach(function(p, i){
+    var last = i === n - 1;
+    dots += '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(last?5:3.2)+'" fill="'+(last?'#7CB98A':'#FFFDF8')+'" stroke="#7CB98A" stroke-width="'+(last?3:2)+'"/>';
+  });
+
+  var lx = Math.min(Math.max(X(n-1), 26), W - 26);
+  var ly = Math.max(Y(pts[n-1].v) - 14, 15);
+  var label = '<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#4E8F60">'+pts[n-1].v.toFixed(1)+'</text>';
+
+  var goalLine = '';
+  if(goal != null){
+    var gy = Y(goal);
+    goalLine = '<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" stroke="#FFB4A2" stroke-width="1.6" stroke-dasharray="5 5"/>'
+      + '<text x="'+(PL+2)+'" y="'+(gy-6).toFixed(1)+'" text-anchor="start" font-size="11" font-weight="800" fill="#E08A76">目标 '+goal.toFixed(1)+'</text>';
+  }
+
+  var oneTip = (n === 1) ? '<p class="chart-tip">再记一周，就能看到周均值趋势啦～</p>' : '';
+  return '<div class="chart">'
+    + '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="体重周均值趋势">'
+      + '<defs><linearGradient id="wgradw" x1="0" y1="0" x2="0" y2="1">'
+        + '<stop offset="0%" stop-color="#7CB98A" stop-opacity=".30"/><stop offset="100%" stop-color="#7CB98A" stop-opacity="0"/>'
+      + '</linearGradient></defs>'
+      + grid + area + line + goalLine + dots + label
+    + '</svg>'
+    + '<div class="chart-x"><span>'+fmtMD(pts[0].k)+' 周</span><span>'+(n>1?fmtMD(pts[n-1].k)+' 周':'')+'</span></div>'
+    + oneTip
+    + '</div>';
+}
+
 function renderWeight(){
   var keys = Object.keys(state.weights).sort();
   var has = keys.length > 0;
@@ -1412,7 +1880,13 @@ function renderWeight(){
     + '</div>'
     + goalForm
     + nowHTML
-    + chartHTML()
+    + (has
+        ? '<div class="w-tabs" role="group" aria-label="体重图表视图">'
+          + '<button type="button" class="'+(weightChartMode === 'daily' ? 'on' : '')+'" data-act="w-chart" data-mode="daily" aria-pressed="'+(weightChartMode === 'daily' ? 'true' : 'false')+'">每日曲线</button>'
+          + '<button type="button" class="'+(weightChartMode === 'weekly' ? 'on' : '')+'" data-act="w-chart" data-mode="weekly" aria-pressed="'+(weightChartMode === 'weekly' ? 'true' : 'false')+'">周均值趋势</button>'
+          + '</div>'
+        : '')
+    + (weightChartMode === 'weekly' ? chartWeeklyHTML() : chartHTML())
     + form;
 }
 
@@ -1428,6 +1902,7 @@ function renderBackup(){
   var parts = [];
   parts.push(days ? days + ' 天饮食' : '还没有饮食记录');
   parts.push(wn ? wn + ' 条体重' : '还没有体重');
+  parts.push(state.funds.length + ' 个资金目标');
   el.textContent = '这台设备里存着：' + parts.join(' · ');
 }
 
@@ -1503,7 +1978,8 @@ function saveWeight(){
     return;
   }
   var existed = !!state.weights[k];
-  state.weights[k] = { kg: Math.round(v * 10) / 10 };
+  var prevMember = (existed && state.weights[k] && state.weights[k].member) ? state.weights[k].member : 'me';
+  state.weights[k] = { kg: Math.round(v * 10) / 10, member: prevMember };
   save();
   renderWeight();
   renderBackup();
@@ -1540,7 +2016,9 @@ function backupSummary(){
   var wn = Object.keys(state.weights || {}).length;
   var txt = days + ' 天饮食（' + items + ' 条） · ' + wn + ' 条体重';
   if(state.goal != null) txt += ' · 目标 ' + state.goal.toFixed(1) + ' kg';
-  txt += ' · 1 份家庭周计划';
+  txt += ' · 家庭周计划';
+  txt += ' · ' + (state.funds ? state.funds.length : 0) + ' 个资金目标';
+  if(state.weekReviews && state.weekReviews.length) txt += ' · ' + state.weekReviews.length + ' 周复盘';
   return txt;
 }
 
@@ -1639,11 +2117,15 @@ function applyImport(data){
   if(!data || typeof data !== 'object' || !data.plans) throw new Error('bad');
   if(!confirm('导入会覆盖这台设备上现有的记录，确定吗？')) return false;
   var prevWeekly = state.weekly;
+  var prevFunds = state.funds;
   var next = {
     plans: data.plans || {},
-    weights: data.weights || {},
+    weights: normalizeWeights(data.weights),
     goal: (typeof data.goal === 'number') ? data.goal : null,
-    weekly: data.weekly ? normalizeWeekly(data.weekly) : normalizeWeekly(prevWeekly)
+    weekly: data.weekly ? normalizeWeekly(data.weekly) : normalizeWeekly(prevWeekly),
+    funds: Array.isArray(data.funds) ? normalizeFunds(data.funds) : normalizeFunds(prevFunds),
+    weekReviews: normalizeWeekReviews(data.weekReviews),
+    ledgers: normalizeLedgers(data.ledgers)
   };
   if(data.weekly) wkMigrateLegacy(data.weekly, next);
   state = next;
@@ -1652,6 +2134,7 @@ function applyImport(data){
   closeBackupSheet();
   renderAll();
   wkRefresh();
+  if(!$('#fundsView').hidden) renderFunds();
   toast('导入成功，欢迎回来～', 'ic-star');
   return true;
 }
@@ -2130,12 +2613,17 @@ function wkRenderSummary(){
   var box = $('#wkFreeSum');
   if(!box) return;
   var list = wkFreeList();
+  var ws = state.weekly.weekStart;
+  var cnt = freeCountInWeek(ws), lim = state.weekly.freeLimit || 1;
+  var over = cnt > lim;
+  box.classList.toggle('over', over);
   if(list.length){
     box.classList.add('has');
-    box.innerHTML = wkStarSvg(15) + '<b>放纵餐</b><span>' + esc(wkFreeSummary()) + '</span>';
+    box.innerHTML = wkStarSvg(15) + '<b>放纵餐</b><span>' + esc(wkFreeSummary()) + ' · 本周 ' + cnt + '/' + lim + ' 次</span>'
+      + (over ? '<button type="button" class="wk-over-btn" data-act="wk-over-deposit">超限 · 记入转存</button>' : '');
   } else {
     box.classList.remove('has');
-    box.innerHTML = wkStarSvg(15) + '<span>还没设放纵餐 · 点餐格右上角的星星</span>';
+    box.innerHTML = wkStarSvg(15) + '<span>还没设放纵餐 · 本周 0/' + lim + ' 次 · 点餐格右上角的星星</span>';
   }
 }
 
@@ -2151,6 +2639,8 @@ function wkRenderAll(){
   wkRenderBoard();
   wkRenderSummary();
   wkRenderWeek();
+  var lv = $('#wkLimitVal');
+  if(lv) lv.textContent = state.weekly.freeLimit || 1;
 }
 
 function wkRefresh(){
@@ -2161,7 +2651,8 @@ function wkRefresh(){
 
 /* ---------- 放纵餐 & 编辑 ---------- */
 function wkToggleFree(day, meal){
-  var k = wkDateOfDay(day) + '|' + meal;
+  var dk = wkDateOfDay(day);
+  var k = dk + '|' + meal;
   var w = state.weekly;
   var was = !!w.free[k];
   if(was) delete w.free[k]; else w.free[k] = true;
@@ -2170,7 +2661,22 @@ function wkToggleFree(day, meal){
   wkRenderBoard();
   wkRenderSummary();
   var nm = wkDayObj(day).name + wkMealObj(meal).name;
-  toast(was ? '已取消「' + nm + '」的放纵餐' : nm + ' 已设为放纵餐 ★', was ? 'ic-cloud' : 'ic-star');
+  if(!was){
+    var ws = weekStartOfDate(dk);
+    var cnt = freeCountInWeek(ws), lim = w.freeLimit || 1;
+    if(cnt > lim){
+      toast(nm + ' 已设为放纵餐 · 本周第 ' + cnt + ' 次，超出上限 ' + lim + ' 次', 'ic-star');
+      openLedgerSheet({
+        kind: 'free',
+        over: true,
+        overText: '本周放纵餐已经 ' + cnt + ' 次（上限 ' + lim + ' 次）～ 把省下的差额先转存进小金库吧，先存后花。'
+      });
+    } else {
+      toast(nm + ' 已设为放纵餐 ★', 'ic-star');
+    }
+  } else {
+    toast('已取消「' + nm + '」的放纵餐', 'ic-cloud');
+  }
   var star = document.querySelector('#wkBoard .wk-cell[data-day="' + day + '"][data-meal="' + meal + '"] .wk-star');
   var em = $('#wkEditMask');
   if(star && (!em || em.hidden)) star.focus({ preventScroll: true });
@@ -2279,6 +2785,7 @@ function wkResetExample(){
 function wkOpen(fromHistory, syncWeek){
   var view = $('#weeklyView');
   if(!view || !view.hidden) return;
+  if($('#fundsView') && !$('#fundsView').hidden) fkHide();
   if(syncWeek){
     var mon = wkISO(wkMondayOf(wkParse(currentKey)));
     if(state.weekly.weekStart !== mon){ state.weekly.weekStart = mon; save(); }
@@ -2317,8 +2824,19 @@ function wkClose(fromHistory){
 }
 
 window.addEventListener('popstate', function(){
-  if(location.hash === '#weekly') wkOpen(true);
-  else wkClose(true);
+  var wv = $('#weeklyView'), fv = $('#fundsView');
+  if(location.hash === '#weekly'){
+    if(fv && !fv.hidden) fkHide();
+    if(wv && wv.hidden) wkOpen(true);
+    return;
+  }
+  if(location.hash === '#funds'){
+    if(wv && !wv.hidden) wkHide();
+    if(fv && fv.hidden) fkOpen(true);
+    return;
+  }
+  if(wv && !wv.hidden) wkClose(true);
+  if(fv && !fv.hidden) fkClose(true);
 });
 
 /* ---------- 高清图片导出（Canvas 绘制） ---------- */
@@ -2720,6 +3238,7 @@ function wkOpenExport(){
         wkExportUrl = URL.createObjectURL(blob);
         wkPosterName = wkExportName();
         $('#wkExportImg').src = wkExportUrl;
+        $('#wkExportTitle').textContent = '图片生成好啦';
         $('#wkExportSub').textContent = '高清 PNG · ' + cv.width + ' × ' + cv.height + ' px · 可直接发到家庭群';
         var a = $('#wkSaveLink');
         a.href = wkExportUrl;
@@ -2812,6 +3331,10 @@ function wkInit(){
       if(em && !em.hidden){ wkCloseEditor(); return; }
       var xm = $('#wkExportMask');
       if(xm && !xm.hidden){ wkCloseExport(); return; }
+      var fm = $('#fundMask');
+      if(fm && !fm.hidden){ closeFundForm(); return; }
+      var lm = $('#ledgerMask');
+      if(lm && !lm.hidden){ closeLedgerSheet(); return; }
     }
     if(e.key === 'Enter' || e.key === ' '){
       var el = e.target;
@@ -2826,12 +3349,774 @@ function wkInit(){
   };
   $('#wkEditText').addEventListener('keydown', wkEditKeys);
   $('#wkEditExtra').addEventListener('keydown', wkEditKeys);
+  ['fundName', 'fundTarget', 'fundWeekly', 'fundStart', 'ledgerAmt', 'ledgerNote'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter') return;
+      e.preventDefault();
+      if(el.closest('#fundMask')) saveFund(); else saveLedger();
+    });
+  });
   window.addEventListener('resize', function(){
     if(!$('#weeklyView').hidden) wkFitTitle();
   });
 
   wkRenderAll();
   if(location.hash === '#weekly') wkOpen(true);
+  else if(location.hash === '#funds') fkOpen(true);
+}
+
+/* ================= 小金库 · 资金目标与每周复盘 ================= */
+var fundEditId = null;
+var ledgerCtx = null;
+var reviewWeek = wkISO(wkMondayOf(new Date()));
+var SUNDAY_HINT_KEY = 'haohao-review-hint';
+
+function currentWeekStart(){ return wkISO(wkMondayOf(new Date())); }
+function weekStartOfDate(k){ return wkISO(wkMondayOf(parseKey(k))); }
+function fundById(id){
+  for(var i = 0; i < state.funds.length; i++) if(state.funds[i].id === id) return state.funds[i];
+  return null;
+}
+function fundPct(f){
+  var t = Number(f.targetAmount) || 0;
+  if(t <= 0) return 0;
+  return Math.round((Number(f.currentAmount) || 0) / t * 100);
+}
+function freeCountInWeek(ws){
+  var n = 0, free = (state.weekly && state.weekly.free) || {};
+  Object.keys(free).forEach(function(k){
+    if(!free[k]) return;
+    var dk = k.split('|')[0];
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(dk)) return;
+    if(weekStartOfDate(dk) === ws) n++;
+  });
+  return n;
+}
+
+/* ---------- 体重统计（达标进度 / 周均值） ---------- */
+function weightList(){
+  return Object.keys(state.weights).sort().map(function(k){
+    return { date: k, kg: Number(state.weights[k].kg) };
+  });
+}
+function weightWeekAvg(ws){
+  var vals = [];
+  Object.keys(state.weights).forEach(function(k){
+    if(weekStartOfDate(k) === ws) vals.push(Number(state.weights[k].kg));
+  });
+  if(!vals.length) return null;
+  var sum = vals.reduce(function(a, b){ return a + b; }, 0);
+  return Math.round(sum / vals.length * 10) / 10;
+}
+function weightWeeklySeries(){
+  var map = {}, order = [];
+  Object.keys(state.weights).sort().forEach(function(k){
+    var ws = weekStartOfDate(k);
+    if(!map[ws]){ map[ws] = []; order.push(ws); }
+    map[ws].push(Number(state.weights[k].kg));
+  });
+  return order.map(function(ws){
+    var arr = map[ws];
+    var avg = arr.reduce(function(a, b){ return a + b; }, 0) / arr.length;
+    return { weekStart: ws, avg: Math.round(avg * 10) / 10, n: arr.length };
+  });
+}
+function weightGoalStats(){
+  var list = weightList();
+  var series = weightWeeklySeries();
+  var out = {
+    hasCurrent: false, start: null, current: null, goal: state.goal,
+    need: 0, lost: 0, remain: 0, pct: 0, reached: false,
+    perWeek: null, weeks: null, months: null, speedWeeks: Math.min(4, series.length), series: series
+  };
+  if(!list.length) return out;
+  out.hasCurrent = true;
+  out.start = list[0].kg;
+  out.current = list[list.length - 1].kg;
+  if(out.goal != null){
+    out.need = Math.max(0, Math.round((out.start - out.goal) * 10) / 10);
+    out.lost = Math.round((out.start - out.current) * 10) / 10;
+    out.remain = Math.max(0, Math.round((out.current - out.goal) * 10) / 10);
+    out.reached = out.current <= out.goal;
+    if(out.reached) out.pct = 100;
+    else if(out.need > 0) out.pct = Math.max(0, Math.min(100, Math.round(out.lost / out.need * 100)));
+    else out.pct = 0;
+    var ser = series.slice(-4);
+    if(ser.length >= 2){
+      var span = ser.length - 1;
+      var sp = (ser[ser.length - 1].avg - ser[0].avg) / span; // kg / 周，负数为下降
+      out.perWeek = Math.round(sp * 100) / 100;
+      if(sp < -0.01 && out.remain > 0.05){
+        out.weeks = out.remain / (-sp);
+        out.months = Math.round(out.weeks * 7 / 30 * 10) / 10;
+      }
+    }
+  }
+  return out;
+}
+
+/* ---------- 入账 & 复盘 ---------- */
+function reviewOf(ws, create){
+  for(var i = 0; i < state.weekReviews.length; i++) if(state.weekReviews[i].weekStart === ws) return state.weekReviews[i];
+  if(!create) return null;
+  var r = { weekStart: ws, deposited: 0, weightWeWeeklyAvg: null, note: '' };
+  state.weekReviews.push(r);
+  return r;
+}
+function weekLedgerEntries(ws){
+  return state.ledgers.filter(function(e){ return e.weekStart === ws; });
+}
+function depositToFund(fund, amount, kind, note){
+  amount = Math.round(Number(amount) * 100) / 100;
+  fund.currentAmount = Math.round(((Number(fund.currentAmount) || 0) + amount) * 100) / 100;
+  var d = todayKey();
+  var ws = currentWeekStart();
+  state.ledgers.push({
+    id: newId(), date: d, weekStart: ws, fundId: fund.id, fundName: fund.name,
+    amount: amount, kind: kind || 'manual', note: note || ''
+  });
+  var rv = reviewOf(ws, true);
+  rv.deposited = Math.round(((Number(rv.deposited) || 0) + amount) * 100) / 100;
+  var avg = weightWeekAvg(ws);
+  if(avg != null) rv.weightWeWeeklyAvg = avg;
+  save();
+}
+
+/* ---------- 渲染：总览 / 目标列表 ---------- */
+function renderFkSummary(){
+  var box = $('#fkSummary'); if(!box) return;
+  var tf = 0, tc = 0;
+  state.funds.forEach(function(f){ tf += Number(f.targetAmount) || 0; tc += Number(f.currentAmount) || 0; });
+  var pct = tf > 0 ? Math.round(tc / tf * 100) : 0;
+  box.innerHTML =
+    '<div class="fk-sum-top">'
+    + '<div class="fk-sum-cap">总进度 · 合计目标 ' + fmtMoney(tf) + '</div>'
+    + '<div class="fk-sum-pct">' + pct + '<small>%</small></div>'
+    + '</div>'
+    + '<div class="bar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></div>'
+    + '<div class="fk-sum-nums">'
+    +   '<div><span>当前合计</span><b>' + fmtMoney(tc) + '</b></div>'
+    +   '<div><span>目标合计</span><b>' + fmtMoney(tf) + '</b></div>'
+    +   '<div><span>还差</span><b>' + fmtMoney(Math.max(0, tf - tc)) + '</b></div>'
+    + '</div>';
+}
+
+function renderFkList(){
+  var box = $('#fkList'); if(!box) return;
+  if(!state.funds.length){
+    box.innerHTML = '<p class="fk-empty">还没有资金目标，点「添加目标」开始吧～</p>';
+    return;
+  }
+  box.innerHTML = state.funds.map(function(f){
+    var pct = fundPct(f);
+    var barW = Math.max(0, Math.min(100, pct));
+    var reached = pct >= 100;
+    var remain = Math.max(0, (Number(f.targetAmount) || 0) - (Number(f.currentAmount) || 0));
+    return '<div class="card fk-goal" data-type="' + f.type + '" data-id="' + esc(f.id) + '">'
+      + '<div class="fk-goal-head">'
+      +   '<span class="fk-badge ' + (f.type === 'sanya' ? 'sanya' : 'next') + '">' + (f.type === 'sanya' ? '三亚基金' : '下一笔') + '</span>'
+      +   '<h3>' + esc(f.name) + '</h3>'
+      +   '<div class="fk-goal-acts"><button type="button" class="mini-btn" data-act="fund-edit" data-id="' + esc(f.id) + '">编辑</button></div>'
+      + '</div>'
+      + '<div class="fk-prog-top">'
+      +   '<div class="fk-amt"><b>' + fmtMoney(f.currentAmount) + '</b><span>/ ' + fmtMoney(f.targetAmount) + '</span></div>'
+      +   '<div class="fk-pct' + (reached ? ' full' : '') + '">' + pct + '%</div>'
+      + '</div>'
+      + '<div class="bar fk-track"><i style="width:' + barW + '%"></i></div>'
+      + '<div class="fk-goal-foot">'
+      +   '<span class="fk-meta">' + (reached ? '已达成目标，真棒' : '每周存 ' + fmtMoney(f.weeklyDeposit) + ' · 还差 <b>' + fmtMoney(remain) + '</b>') + '</span>'
+      +   '<button type="button" class="fk-deposit" data-act="fund-deposit" data-id="' + esc(f.id) + '">＋ 存一笔</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+/* ---------- 渲染：体重达标 ---------- */
+function renderFkWeight(){
+  var box = $('#fkWeight'); if(!box) return;
+  var st = weightGoalStats();
+  var html = '<div class="fk-sec-head">'
+    + '<span class="meal-icon" style="--accent:#9FCBE8">' + icon('ic-scale', 28) + '</span>'
+    + '<div><h2>体重达标进度</h2><p class="fk-sec-sub">看周均值，不纠结每天的起伏</p></div>'
+    + '<button type="button" class="mini-btn" data-act="view-day">去日计划记录</button>'
+    + '</div>';
+  if(!st.hasCurrent){
+    html += '<p class="fk-empty">还没有体重记录，去日计划的「体重记录」记一笔吧～</p>';
+    box.innerHTML = html;
+    return;
+  }
+  if(st.goal == null){
+    html += '<p class="fk-empty">还没有设置目标体重，去日计划体重卡片点「设个目标」，这里就会显示达标进度～</p>';
+  } else {
+    html += '<div class="fk-goal-stats">'
+      + '<div><span>起始</span><b>' + st.start.toFixed(1) + ' kg</b></div>'
+      + '<div><span>现在</span><b>' + st.current.toFixed(1) + ' kg</b></div>'
+      + '<div><span>目标</span><b>' + st.goal.toFixed(1) + ' kg</b></div>'
+      + '</div>'
+      + '<div class="fk-prog-top"><b>' + st.pct + '%</b><span>当前 → 目标 · 已完成</span></div>'
+      + '<div class="bar fk-track"><i style="width:' + st.pct + '%"></i></div>';
+    if(st.reached){
+      html += '<p class="fk-goal-line">已经到达目标啦，保持住现在的节奏～</p>'
+        + '<div class="fk-eta ok">' + icon('ic-star', 14) + ' 已达标 · 当前 ' + st.current.toFixed(1) + ' kg ≤ 目标 ' + st.goal.toFixed(1) + ' kg</div>';
+    } else if(st.need <= 0){
+      html += '<p class="fk-goal-line">目标不低于起始体重，保持现在的状态就好～</p>';
+    } else {
+      html += '<p class="fk-goal-line">已减 ' + st.lost.toFixed(1) + ' kg / 需减 ' + st.need.toFixed(1) + ' kg · 还差 ' + st.remain.toFixed(1) + ' kg</p>';
+      if(st.months != null){
+        var etaTxt = st.months >= 1 ? ('约 ' + st.months.toFixed(1) + ' 个月') : ('约 ' + Math.max(1, Math.round(st.weeks)) + ' 周');
+        html += '<div class="fk-eta">按近 ' + st.speedWeeks + ' 周周均值速度（每周 ' + st.perWeek.toFixed(2) + ' kg），预计' + etaTxt + '达标</div>';
+      } else {
+        html += '<div class="fk-eta muted">近 ' + st.speedWeeks + ' 周还没形成稳定的下降趋势，先按周记录，不着急～</div>';
+      }
+    }
+  }
+  if(st.series.length){
+    html += '<div class="fk-weight-trend">' + chartWeeklyHTML() + '</div>';
+  }
+  box.innerHTML = html;
+}
+
+/* ---------- 渲染：每周复盘 ---------- */
+function renderFkReview(){
+  var box = $('#fkReview'); if(!box) return;
+  var cur = currentWeekStart();
+  var ws = reviewWeek || cur;
+  if(ws > cur){ ws = cur; reviewWeek = cur; }
+  var d0 = wkParse(ws), d6 = wkAddDays(d0, 6);
+  var rvReal = reviewOf(ws, false);
+  var rv = rvReal || { weekStart: ws, deposited: 0, weightWeWeeklyAvg: null, note: '' };
+  var entries = weekLedgerEntries(ws);
+  var sumEntries = entries.reduce(function(a, e){ return a + (Number(e.amount) || 0); }, 0);
+  var deposited = Math.max(Number(rv.deposited) || 0, sumEntries);
+  var avg = weightWeekAvg(ws);
+  var prevAvg = weightWeekAvg(wkISO(wkAddDays(d0, -7)));
+  if(rvReal && avg != null && rvReal.weightWeWeeklyAvg !== avg){ rvReal.weightWeWeeklyAvg = avg; saveSoon(); }
+
+  var avgSub, avgCls = '';
+  if(avg == null){ avgSub = '这周没有记录'; }
+  else if(prevAvg == null){ avgSub = '首次记录周均值'; }
+  else {
+    var dd = Math.round((avg - prevAvg) * 10) / 10;
+    if(dd === 0){ avgSub = '和上周一样'; }
+    else if(dd < 0){ avgSub = '较上周 ↓' + Math.abs(dd).toFixed(1) + ' kg'; avgCls = 'down'; }
+    else { avgSub = '较上周 ↑' + dd.toFixed(1) + ' kg'; avgCls = 'up'; }
+  }
+  var cnt = freeCountInWeek(ws), lim = state.weekly.freeLimit || 1;
+  var freeSub = cnt > lim ? '超出上限 ' + (cnt - lim) + ' 次' : (cnt === lim ? '正好用完上限' : '上限 ' + lim + ' 次');
+  var freeCls = cnt > lim ? 'warn' : '';
+  var isCur = ws === cur;
+
+  var goals = state.funds.map(function(f){
+    var pct = fundPct(f), w = Math.max(0, Math.min(100, pct));
+    return '<div class="fk-rev-goal ' + (f.type === 'next' ? 'next' : 'sanya') + '">'
+      + '<span>' + esc(f.name) + '</span>'
+      + '<div class="fk-mini"><i style="width:' + w + '%"></i></div>'
+      + '<em>' + pct + '% · ' + fmtMoney(f.currentAmount) + '</em>'
+      + '</div>';
+  }).join('');
+
+  var entryHTML = '';
+  if(entries.length){
+    var sorted = entries.slice().sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    var shown = sorted.slice(0, 4).map(function(e){
+      var dt = wkParse(e.date);
+      var lbl = FUND_KIND_LABEL[e.kind] || '入账';
+      return '<div class="fk-rev-entry k-' + esc(e.kind) + '"><i>' + lbl + '</i><span>' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' ' + esc(e.fundName || '资金目标') + (e.note ? ' · ' + esc(e.note) : '') + '</span><b>+' + fmtMoney(e.amount) + '</b></div>';
+    }).join('');
+    entryHTML = '<div class="fk-rev-entries">' + shown
+      + (sorted.length > 4 ? '<div class="fk-more-entry">还有 ' + (sorted.length - 4) + ' 笔入账…</div>' : '')
+      + '</div>';
+  }
+
+  box.innerHTML =
+    '<div class="fk-rev-head">'
+    + '<div><h2>每周复盘</h2><p class="fk-sec-sub">本周入账 · 目标进度 · 体重周均值变化</p></div>'
+    + '<div class="fk-rev-nav" role="group" aria-label="切换复盘周">'
+    +   '<button type="button" data-act="rv-prev" aria-label="上一周">‹</button>'
+    +   '<span>' + wkFmtMD(d0, '.') + ' – ' + wkFmtMD(d6, '.') + '</span>'
+    +   '<button type="button" data-act="rv-next" aria-label="下一周"' + (ws >= cur ? ' disabled' : '') + '>›</button>'
+    + '</div>'
+    + '</div>'
+    + (isCur && new Date().getDay() === 0 ? '<div class="fk-sunday">' + icon('ic-sparkle', 15) + '<span>今天是周日，花 1 分钟复盘这周吧～</span></div>' : '')
+    + '<div class="fk-rev-stats">'
+    +   '<div class="fk-rev-stat"><span>本周入账</span><b>' + fmtMoney(deposited) + '</b><small>' + (entries.length ? entries.length + ' 笔' : '还没有入账') + '</small></div>'
+    +   '<div class="fk-rev-stat"><span>体重周均值</span><b>' + (avg == null ? '—' : avg.toFixed(1) + ' kg') + '</b><small class="' + avgCls + '">' + avgSub + '</small></div>'
+    +   '<div class="fk-rev-stat"><span>放纵餐</span><b>' + cnt + '/' + lim + ' 次</b><small class="' + freeCls + '">' + freeSub + '</small></div>'
+    + '</div>'
+    + '<div class="fk-rev-goals">' + goals + '</div>'
+    + '<div class="fk-rev-note"><label for="rvNote">这周的小记</label>'
+    +   '<textarea id="rvNote" maxlength="200" placeholder="比如：这周存下了 600，周末放纵餐省下 40 也转存了…">' + esc(rv.note || '') + '</textarea></div>'
+    + entryHTML
+    + '<div class="fk-rev-actions">'
+    +   '<button type="button" class="wk-btn ghost" data-act="ledger-open">＋ 记一笔</button>'
+    +   '<button type="button" class="wk-btn primary" data-act="rv-export">' + icon('ic-image', 16) + '<span>导出复盘图片</span></button>'
+    + '</div>';
+}
+
+function renderFunds(){
+  var view = $('#fundsView');
+  if(!view || view.hidden) return;
+  renderFkSummary();
+  renderFkList();
+  renderFkWeight();
+  renderFkReview();
+}
+
+/* ---------- 添加 / 编辑资金目标 ---------- */
+function renderFundPresets(name){
+  var box = $('#fundPresets'); if(!box) return;
+  box.innerHTML = NEXT_PRESETS.map(function(p){
+    return '<button type="button" class="' + (p === name ? 'on' : '') + '" data-act="fund-preset" data-name="' + esc(p) + '">' + esc(p) + '</button>';
+  }).join('');
+}
+function openFundForm(id){
+  fundEditId = id || null;
+  var f = id ? fundById(id) : null;
+  var isEdit = !!f;
+  $('#fundFormTitle').textContent = isEdit ? '编辑资金目标' : '添加资金目标';
+  $('#fundFormSub').textContent = isEdit
+    ? (f.type === 'sanya' ? '三亚基金固定保留 1 个，可以改名字、目标金额和每周存' : '下一笔可以随时改名字和金额')
+    : '下一笔想存什么？选一个，或者自己写';
+  $('#fundPresetRow').hidden = isEdit;
+  $('#fundStartRow').hidden = isEdit;
+  $('#fundDelete').hidden = !(isEdit && f.type !== 'sanya');
+  $('#fundName').value = isEdit ? f.name : '';
+  $('#fundTarget').value = isEdit ? f.targetAmount : '';
+  $('#fundWeekly').value = isEdit ? f.weeklyDeposit : 300;
+  $('#fundStart').value = '';
+  if(!isEdit) renderFundPresets('');
+  var m = $('#fundMask');
+  m.hidden = false;
+  requestAnimationFrame(function(){ m.classList.add('show'); });
+  setTimeout(function(){ try{ $('#fundName').focus(); }catch(e){} }, 80);
+}
+function closeFundForm(){
+  var m = $('#fundMask');
+  if(!m || m.hidden) return;
+  m.classList.remove('show');
+  setTimeout(function(){ if(!m.classList.contains('show')) m.hidden = true; }, 190);
+  fundEditId = null;
+}
+function saveFund(){
+  var name = ($('#fundName').value || '').trim().slice(0, 12);
+  if(!name){ toast('给这个目标起个名字吧～', 'ic-pig'); $('#fundName').focus(); return; }
+  var target = parseFloat($('#fundTarget').value);
+  if(!(target > 0)){ toast('目标金额填一个大于 0 的数吧～', 'ic-coin'); $('#fundTarget').focus(); return; }
+  var weekly = parseFloat($('#fundWeekly').value);
+  if(!isFinite(weekly) || weekly < 0) weekly = 0;
+  var f = fundEditId ? fundById(fundEditId) : null;
+  if(f){
+    f.name = name;
+    f.targetAmount = toMoney(target, 0);
+    f.weeklyDeposit = toMoney(weekly, 0);
+    save();
+    closeFundForm();
+    renderFunds();
+    toast('「' + name + '」已经更新啦', 'ic-check');
+    return;
+  }
+  var start = parseFloat($('#fundStart').value);
+  if(!isFinite(start) || start < 0) start = 0;
+  state.funds.push({
+    id: newId(), name: name, type: 'next',
+    targetAmount: toMoney(target, 0), currentAmount: toMoney(start, 0),
+    weeklyDeposit: toMoney(weekly, 0), createdAt: todayKey()
+  });
+  save();
+  closeFundForm();
+  renderFunds();
+  toast('新目标「' + name + '」建好啦，先存第一笔吧～', 'ic-sparkle');
+}
+function deleteFund(){
+  if(!fundEditId) return;
+  var f = fundById(fundEditId);
+  if(!f) return;
+  if(f.type === 'sanya'){ toast('三亚基金是固定目标，不能删除哦～', 'ic-cloud'); return; }
+  if(!confirm('删除资金目标「' + f.name + '」？进度条会一起移除，入账记录会留在每周复盘里。')) return;
+  state.funds = state.funds.filter(function(x){ return x.id !== f.id; });
+  save();
+  closeFundForm();
+  renderFunds();
+  toast('已删除「' + f.name + '」', 'ic-leaf');
+}
+
+/* ---------- 记账弹层 ---------- */
+function renderLedgerFunds(){
+  var box = $('#ledgerFunds'); if(!box) return;
+  if(!state.funds.length){ box.innerHTML = '<span class="fk-empty">先添加一个资金目标吧～</span>'; return; }
+  if(!ledgerCtx) ledgerCtx = { fundId: state.funds[0].id, kind: 'manual' };
+  if(!fundById(ledgerCtx.fundId)) ledgerCtx.fundId = state.funds[0].id;
+  box.innerHTML = state.funds.map(function(f){
+    var on = f.id === ledgerCtx.fundId;
+    return '<button type="button" class="fk-fund-opt' + (on ? ' on' : '') + '" data-act="ledger-fund" data-id="' + esc(f.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+      + '<b>' + esc(f.name) + '</b><span>' + fmtMoney(f.currentAmount) + ' / ' + fmtMoney(f.targetAmount) + ' · ' + fundPct(f) + '%</span>'
+      + '</button>';
+  }).join('');
+}
+function openLedgerSheet(opts){
+  opts = opts || {};
+  ledgerCtx = {
+    fundId: opts.fundId || (state.funds[0] && state.funds[0].id) || '',
+    kind: opts.kind || 'manual',
+    over: !!opts.over
+  };
+  var tip = $('#ledgerTip');
+  if(opts.over){
+    tip.hidden = false;
+    tip.innerHTML = opts.overText || '本周放纵餐超过上限啦～ 把省下的差额先转存进小金库吧，先存后花。';
+  } else {
+    tip.hidden = true;
+    tip.innerHTML = '';
+  }
+  renderLedgerFunds();
+  $('#ledgerTitle').textContent = opts.over ? '记一笔转存' : '记一笔存入';
+  $('#ledgerSub').textContent = opts.over ? '先存后花，把这顿省下的差额收进小金库' : '每周存一点，慢慢来～';
+  $('#ledgerAmt').value = (opts.amount != null) ? opts.amount : '';
+  $('#ledgerNote').value = opts.note || '';
+  var m = $('#ledgerMask');
+  m.hidden = false;
+  requestAnimationFrame(function(){ m.classList.add('show'); });
+  setTimeout(function(){ try{ $('#ledgerAmt').focus(); }catch(e){} }, 90);
+}
+function closeLedgerSheet(){
+  var m = $('#ledgerMask');
+  if(!m || m.hidden) return;
+  m.classList.remove('show');
+  setTimeout(function(){ if(!m.classList.contains('show')) m.hidden = true; }, 190);
+  ledgerCtx = null;
+}
+function ledgerQuick(kind){
+  if(!ledgerCtx) return;
+  var amt = $('#ledgerAmt'), note = $('#ledgerNote');
+  if(kind === 'weekly'){
+    ledgerCtx.kind = 'weekly';
+    if(amt) amt.value = 300;
+    if(note && !note.value.trim()) note.value = '每周存';
+  } else {
+    ledgerCtx.kind = 'free';
+    if(amt){ amt.value = ''; amt.focus(); }
+    if(note && !note.value.trim()) note.value = '放纵餐省下的差额';
+  }
+}
+function saveLedger(){
+  if(!ledgerCtx) return;
+  var amtEl = $('#ledgerAmt');
+  var amt = parseFloat(amtEl ? amtEl.value : '');
+  if(!(amt > 0)){ toast('填一个大于 0 的金额吧～', 'ic-coin'); if(amtEl) amtEl.focus(); return; }
+  var fund = fundById(ledgerCtx.fundId);
+  if(!fund){ toast('先选一个资金目标吧～', 'ic-pig'); return; }
+  var note = (($('#ledgerNote') || {}).value || '').trim().slice(0, 24);
+  var kind = ledgerCtx.kind;
+  depositToFund(fund, amt, kind, note);
+  reviewWeek = currentWeekStart();
+  closeLedgerSheet();
+  if($('#fundsView') && !$('#fundsView').hidden) renderFunds();
+  wkRenderSummary();
+  toast('已存进「' + fund.name + '」' + fmtMoney(amt) + '，真棒～', 'ic-star');
+}
+
+/* ---------- 复盘图片导出 ---------- */
+function rvExportName(){
+  var d0 = wkParse(reviewWeek || currentWeekStart());
+  return '每周复盘-' + wkFmtMD(d0, '.') + '.png';
+}
+function rvDrawPoster(scale){
+  scale = scale || 2;
+  var W = 1080, PAD = 56, CW = W - PAD * 2;
+  var ws = reviewWeek || currentWeekStart();
+  var d0 = wkParse(ws), d6 = wkAddDays(d0, 6);
+  var rangeTxt = wkFmtMD(d0, '.') + ' – ' + wkFmtMD(d6, '.');
+  var rvReal = reviewOf(ws, false);
+  var rv = rvReal || { weekStart: ws, deposited: 0, weightWeWeeklyAvg: null, note: '' };
+  var entries = weekLedgerEntries(ws);
+  var sumEntries = entries.reduce(function(a, e){ return a + (Number(e.amount) || 0); }, 0);
+  var deposited = Math.max(Number(rv.deposited) || 0, sumEntries);
+  var avg = weightWeekAvg(ws);
+  var prevAvg = weightWeekAvg(wkISO(wkAddDays(d0, -7)));
+  var stats = weightGoalStats();
+  var cnt = freeCountInWeek(ws), lim = state.weekly.freeLimit || 1;
+  var note = String(rv.note || '').trim();
+
+  var cv = document.createElement('canvas');
+  cv.width = W * scale; cv.height = 500 * scale;
+  var c = cv.getContext('2d');
+  c.scale(scale, scale);
+  c.textBaseline = 'alphabetic';
+
+  function wrap(text, maxW, maxLines){
+    var out = [], cur = '';
+    for(var i = 0; i < text.length; i++){
+      var ch = text.charAt(i);
+      if(ch === '\n'){ out.push(cur); cur = ''; if(out.length >= maxLines) break; continue; }
+      if(c.measureText(cur + ch).width > maxW && cur){
+        out.push(cur); cur = ch;
+        if(out.length >= maxLines) break;
+      } else cur += ch;
+    }
+    if(cur && out.length < maxLines) out.push(cur);
+    return out;
+  }
+  wkSetFont(c, 15, 600);
+  var noteLines = note ? wrap(note, CW - 56, 3) : [];
+  var noteTextH = noteLines.length ? noteLines.length * 30 : 32;
+
+  var sumTop = 150, sumH = 132;
+  var goalsTitleY = sumTop + sumH + 46;
+  var goalsTop = goalsTitleY + 20;
+  var fundN = state.funds.length;
+  var goalsH = fundN ? fundN * 92 + (fundN - 1) * 12 : 0;
+  var weightTop = goalsTop + goalsH + 24;
+  var weightH = 170;
+  var noteTop = weightTop + weightH + 24;
+  var noteH = 68 + noteTextH + 18;
+  var footerLineY = noteTop + noteH + 34;
+  var H = footerLineY + 52;
+
+  cv.height = H * scale;
+  c = cv.getContext('2d');
+  c.scale(scale, scale);
+  c.textBaseline = 'alphabetic';
+
+  /* 背景 */
+  c.fillStyle = WK_C.bg; c.fillRect(0, 0, W, H);
+  wkSoftCircle(c, W - 90, 60, 200, 'rgba(242,178,64,.12)');
+  wkSoftCircle(c, 60, H - 30, 190, 'rgba(92,154,108,.09)');
+  c.fillStyle = 'rgba(150,124,88,.13)';
+  for(var gy = 22; gy < H; gy += 30){
+    for(var gx = 18; gx < W; gx += 30){ c.beginPath(); c.arc(gx, gy, 1.1, 0, Math.PI * 2); c.fill(); }
+  }
+
+  /* 标题 */
+  c.textAlign = 'left';
+  wkSetFont(c, 13, 800); c.fillStyle = WK_C.green;
+  c.fillText('WEEKLY REVIEW  ·  小金库 · 每周复盘', PAD, 54);
+  wkSetFont(c, 42, 900); c.fillStyle = WK_C.ink;
+  c.fillText('这周的小复盘', PAD, 108);
+
+  wkSetFont(c, 17, 800);
+  var rw = Math.max(170, c.measureText(rangeTxt).width + 48);
+  var rx = PAD + CW - rw, ry = 70, rh = 40;
+  wkRR(c, rx, ry, rw, rh, 20); c.fillStyle = '#fff'; c.fill();
+  c.strokeStyle = WK_C.line; c.lineWidth = 1.5; c.stroke();
+  c.beginPath(); c.arc(rx + 20, ry + rh / 2, 4.5, 0, Math.PI * 2); c.fillStyle = WK_C.green; c.fill();
+  c.fillStyle = WK_C.ink2; c.textAlign = 'left';
+  c.fillText(rangeTxt, rx + 33, ry + rh / 2 + 6);
+
+  /* 汇总卡 */
+  wkRR(c, PAD, sumTop, CW, sumH, 22); c.fillStyle = '#fff'; c.fill();
+  c.strokeStyle = WK_C.line; c.lineWidth = 1.5; c.stroke();
+  var colW = CW / 3;
+  var labels = ['本周入账', '体重周均值', '放纵餐'];
+  var vals = [fmtMoney(deposited), avg == null ? '—' : avg.toFixed(1) + ' kg', cnt + '/' + lim + ' 次'];
+  var avgTxt = '这周没有记录';
+  if(avg != null){
+    if(prevAvg == null) avgTxt = '首次记录周均值';
+    else if(avg < prevAvg) avgTxt = '较上周 ↓' + (prevAvg - avg).toFixed(1) + ' kg';
+    else if(avg > prevAvg) avgTxt = '较上周 ↑' + (avg - prevAvg).toFixed(1) + ' kg';
+    else avgTxt = '和上周一样';
+  }
+  var subs = [entries.length ? entries.length + ' 笔' : '还没有入账', avgTxt, cnt > lim ? '超出上限 ' + (cnt - lim) + ' 次' : '上限 ' + lim + ' 次'];
+  for(var i = 0; i < 3; i++){
+    var cx0 = PAD + 30 + i * colW;
+    if(i > 0){
+      c.beginPath(); c.moveTo(PAD + i * colW, sumTop + 26); c.lineTo(PAD + i * colW, sumTop + sumH - 26);
+      c.strokeStyle = '#F1E6D6'; c.lineWidth = 1.5; c.stroke();
+    }
+    c.textAlign = 'left';
+    wkSetFont(c, 13, 800); c.fillStyle = '#A99A86';
+    c.fillText(labels[i], cx0, sumTop + 38);
+    wkSetFont(c, 30, 900); c.fillStyle = WK_C.ink;
+    c.fillText(vals[i], cx0, sumTop + 78, colW - 26);
+    wkSetFont(c, 12.5, 700); c.fillStyle = (i === 2 && cnt > lim) ? '#B4532F' : '#A99A86';
+    c.fillText(subs[i], cx0, sumTop + 105, colW - 26);
+  }
+
+  /* 资金目标 */
+  wkSetFont(c, 21, 900); c.fillStyle = WK_C.ink;
+  c.fillText('资金目标', PAD, goalsTitleY);
+  state.funds.forEach(function(f, idx){
+    var y = goalsTop + idx * 104;
+    wkRR(c, PAD, y, CW, 92, 18); c.fillStyle = '#fff'; c.fill();
+    c.strokeStyle = WK_C.line; c.lineWidth = 1.5; c.stroke();
+    var pct = fundPct(f), w = Math.max(0, Math.min(100, pct));
+    c.textAlign = 'left';
+    wkSetFont(c, 19, 900); c.fillStyle = '#4A4038';
+    c.fillText(f.name, PAD + 24, y + 38, 320);
+    c.textAlign = 'right';
+    wkSetFont(c, 14.5, 800); c.fillStyle = '#7A6A56';
+    c.fillText(fmtMoney(f.currentAmount) + ' / ' + fmtMoney(f.targetAmount), PAD + CW - 110, y + 38, 360);
+    wkSetFont(c, 19, 900); c.fillStyle = pct >= 100 ? '#C79325' : '#3F7E52';
+    c.fillText(pct + '%', PAD + CW - 24, y + 38);
+    var bx = PAD + 24, bw = CW - 48, by = y + 58, bh = 14;
+    wkRR(c, bx, by, bw, bh, 7); c.fillStyle = '#F3EBDD'; c.fill();
+    if(w > 0){
+      wkRR(c, bx, by, Math.max(bh, bw * w / 100), bh, 7);
+      c.fillStyle = f.type === 'sanya' ? '#E9A62F' : '#7CB98A'; c.fill();
+    }
+  });
+
+  /* 体重达标 */
+  wkRR(c, PAD, weightTop, CW, weightH, 20); c.fillStyle = WK_C.greenSoft; c.fill();
+  c.strokeStyle = WK_C.greenLine; c.lineWidth = 1.5; c.stroke();
+  c.textAlign = 'left';
+  wkSetFont(c, 18, 900); c.fillStyle = '#2F5B3D';
+  c.fillText('体重达标进度', PAD + 24, weightTop + 38);
+  if(!stats.hasCurrent){
+    wkSetFont(c, 14.5, 600); c.fillStyle = '#57705D';
+    c.fillText('还没有体重记录，先记一笔吧～', PAD + 24, weightTop + 80);
+  } else if(stats.goal == null){
+    wkSetFont(c, 14.5, 600); c.fillStyle = '#57705D';
+    c.fillText('还没有设置目标体重，去日计划体重卡片设一个吧～', PAD + 24, weightTop + 80, CW - 48);
+  } else {
+    c.textAlign = 'right';
+    wkSetFont(c, 22, 900); c.fillStyle = '#3F7E52';
+    c.fillText(stats.pct + '%', PAD + CW - 24, weightTop + 40);
+    c.textAlign = 'left';
+    var wx = PAD + 24, ww = CW - 48, wy = weightTop + 58;
+    wkRR(c, wx, wy, ww, 14, 7); c.fillStyle = '#fff'; c.fill();
+    if(stats.pct > 0){
+      wkRR(c, wx, wy, Math.max(14, ww * Math.min(100, stats.pct) / 100), 14, 7);
+      c.fillStyle = '#7CB98A'; c.fill();
+    }
+    var line = stats.reached
+      ? '已达标 · 当前 ' + stats.current.toFixed(1) + ' kg ≤ 目标 ' + stats.goal.toFixed(1) + ' kg'
+      : (stats.need <= 0
+          ? '当前 ' + stats.current.toFixed(1) + ' kg · 目标 ' + stats.goal.toFixed(1) + ' kg，保持现在的状态就好'
+          : '当前 ' + stats.current.toFixed(1) + ' kg → 目标 ' + stats.goal.toFixed(1) + ' kg · 已减 ' + stats.lost.toFixed(1) + ' kg / 需减 ' + stats.need.toFixed(1) + ' kg · 还差 ' + stats.remain.toFixed(1) + ' kg');
+    wkSetFont(c, 14, 700); c.fillStyle = '#4F6B58';
+    c.fillText(line, PAD + 24, weightTop + 104, CW - 48);
+    var eta;
+    if(stats.reached) eta = '已经到达目标啦，保持住～';
+    else if(stats.months != null) eta = '按近 ' + stats.speedWeeks + ' 周周均值速度（每周 ' + stats.perWeek.toFixed(2) + ' kg），预计约 ' + (stats.months >= 1 ? stats.months.toFixed(1) + ' 个月' : Math.max(1, Math.round(stats.weeks)) + ' 周') + '达标';
+    else eta = '近 ' + stats.speedWeeks + ' 周还没形成稳定下降趋势，先按周记录，不着急～';
+    wkSetFont(c, 13, 700); c.fillStyle = '#7A8F7E';
+    c.fillText(eta, PAD + 24, weightTop + 136, CW - 48);
+  }
+
+  /* 这周的小记 */
+  wkRR(c, PAD, noteTop, CW, noteH, 20); c.fillStyle = '#FFFDF8'; c.fill();
+  c.strokeStyle = WK_C.line; c.lineWidth = 1.5; c.stroke();
+  wkSetFont(c, 16, 900); c.fillStyle = '#8D7E6B';
+  c.fillText('这周的小记', PAD + 28, noteTop + 38);
+  if(noteLines.length){
+    wkSetFont(c, 15, 600); c.fillStyle = '#5C5145';
+    noteLines.forEach(function(ln, i){ c.fillText(ln, PAD + 28, noteTop + 72 + i * 30, CW - 56); });
+  } else {
+    wkSetFont(c, 14.5, 600); c.fillStyle = '#B3A390';
+    c.fillText('（还没写小记，去「小金库 · 每周复盘」写一句吧）', PAD + 28, noteTop + 74, CW - 56);
+  }
+
+  /* 页脚 */
+  c.save();
+  c.setLineDash([2, 6]); c.lineWidth = 1.5; c.strokeStyle = '#DCCDB8';
+  c.beginPath(); c.moveTo(PAD, footerLineY); c.lineTo(PAD + CW, footerLineY); c.stroke();
+  c.restore();
+  c.textAlign = 'left';
+  wkSetFont(c, 13, 700); c.fillStyle = WK_C.muted;
+  c.fillText('先存后花  ·  每周日花 1 分钟复盘', PAD, footerLineY + 32);
+  c.textAlign = 'right';
+  wkSetFont(c, 12, 600); c.fillStyle = '#AFA08B';
+  c.fillText('好好吃饭 · 小金库 ｜ 生成于 ' + wkTodayLabel(), PAD + CW, footerLineY + 32);
+  c.textAlign = 'left';
+  return cv;
+}
+function rvOpenExport(){
+  if(wkExportBusy) return;
+  wkExportBusy = true;
+  setTimeout(function(){
+    try{
+      var cv = rvDrawPoster(2);
+      var dataUrl = cv.toDataURL('image/png');
+      wkPosterB64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+      cv.toBlob(function(blob){
+        wkExportBusy = false;
+        if(!blob){ toast('生成图片失败了，再试一次吧～', 'ic-cloud'); return; }
+        wkPosterBlob = blob;
+        if(wkExportUrl){ try{ URL.revokeObjectURL(wkExportUrl); }catch(e){} }
+        wkExportUrl = URL.createObjectURL(blob);
+        wkPosterName = rvExportName();
+        $('#wkExportImg').src = wkExportUrl;
+        $('#wkExportTitle').textContent = '复盘图片生成好啦';
+        $('#wkExportSub').textContent = '高清 PNG · ' + cv.width + ' × ' + cv.height + ' px · 可发到家庭群';
+        var a = $('#wkSaveLink');
+        a.href = wkExportUrl;
+        a.download = wkPosterName;
+        wkConfigureExportActions();
+        var m = $('#wkExportMask');
+        m.hidden = false;
+        requestAnimationFrame(function(){ m.classList.add('show'); });
+      }, 'image/png');
+    }catch(err){
+      wkExportBusy = false;
+      toast('生成图片失败了，再试一次吧～', 'ic-cloud');
+    }
+  }, 30);
+}
+
+/* ---------- 视图切换 ---------- */
+function wkHide(){
+  var v = $('#weeklyView');
+  if(v && !v.hidden){ wkCloseEditor(); wkCloseExport(); v.hidden = true; }
+}
+function fkHide(){
+  var v = $('#fundsView');
+  if(v && !v.hidden){ closeFundForm(); closeLedgerSheet(); v.hidden = true; }
+}
+function backToDay(){
+  if($('#weeklyView') && !$('#weeklyView').hidden) wkHide();
+  if($('#fundsView') && !$('#fundsView').hidden) fkHide();
+  document.body.classList.remove('wk-open');
+  var app = $('.app');
+  if(app) app.style.display = '';
+  if(location.hash === '#weekly' || location.hash === '#funds'){
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  }
+  renderAll();
+  window.scrollTo(0, 0);
+}
+function fkOpen(fromHistory){
+  var view = $('#fundsView');
+  if(!view || !view.hidden) return;
+  if($('#weeklyView') && !$('#weeklyView').hidden) wkHide();
+  var app = $('.app');
+  if(app) app.style.display = 'none';
+  document.body.classList.add('wk-open');
+  view.hidden = false;
+  reviewWeek = currentWeekStart();
+  renderFunds();
+  window.scrollTo(0, 0);
+  if(!fromHistory && location.hash !== '#funds' && window.history && history.pushState){
+    try{ history.pushState({ fk: true }, '', location.pathname + location.search + '#funds'); }catch(e){}
+  }
+}
+function fkClose(fromHistory){
+  var view = $('#fundsView');
+  if(!view || view.hidden) return;
+  closeFundForm(); closeLedgerSheet();
+  view.hidden = true;
+  document.body.classList.remove('wk-open');
+  var app = $('.app');
+  if(app) app.style.display = '';
+  renderAll();
+  if(!fromHistory){
+    if(location.hash === '#funds' && history.state && history.state.fk){
+      history.back();
+    } else if(location.hash === '#funds'){
+      try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    }
+  }
+  window.scrollTo(0, 0);
+}
+function maybeSundayPing(){
+  if(new Date().getDay() !== 0) return;
+  try{
+    var ws = currentWeekStart();
+    if(sessionStorage.getItem(SUNDAY_HINT_KEY) === ws) return;
+    sessionStorage.setItem(SUNDAY_HINT_KEY, ws);
+  }catch(e){}
+  setTimeout(function(){ toast('今天是周日，去「小金库」花 1 分钟复盘这周吧～', 'ic-sparkle'); }, 1200);
 }
 
 /* ================= 提示 & 彩带 ================= */
@@ -2870,6 +4155,8 @@ document.addEventListener('click', function(e){
   if(e.target && e.target.id === 'bkMask'){ closeBackupSheet(); return; }
   if(e.target && e.target.id === 'wkEditMask'){ wkCloseEditor(); return; }
   if(e.target && e.target.id === 'wkExportMask'){ wkCloseExport(); return; }
+  if(e.target && e.target.id === 'fundMask'){ closeFundForm(); return; }
+  if(e.target && e.target.id === 'ledgerMask'){ closeLedgerSheet(); return; }
   var el = e.target.closest ? e.target.closest('[data-act]') : null;
   if(!el) return;
   var act = el.dataset.act;
@@ -2901,7 +4188,52 @@ document.addEventListener('click', function(e){
   if(act === 'next'){ go(shiftKey(currentKey, 1)); return; }
 
   if(act === 'open-weekly' || act === 'view-week'){ wkOpen(false, true); return; }
-  if(act === 'close-weekly' || act === 'view-day'){ wkClose(); return; }
+  if(act === 'view-funds'){ fkOpen(false); return; }
+  if(act === 'close-weekly' || act === 'view-day'){ backToDay(); return; }
+  if(act === 'wk-limit-dec' || act === 'wk-limit-inc'){
+    var curL = state.weekly.freeLimit || 1;
+    var nextL = (act === 'wk-limit-inc') ? Math.min(7, curL + 1) : Math.max(1, curL - 1);
+    if(nextL !== curL){
+      state.weekly.freeLimit = nextL;
+      save();
+      wkRenderSummary();
+      var lv = $('#wkLimitVal'); if(lv) lv.textContent = nextL;
+      toast('每周放纵餐上限设为 ' + nextL + ' 次', 'ic-star');
+    }
+    return;
+  }
+  if(act === 'wk-over-deposit'){
+    var ws0 = state.weekly.weekStart;
+    var c0 = freeCountInWeek(ws0), l0 = state.weekly.freeLimit || 1;
+    openLedgerSheet({
+      kind: 'free', over: true,
+      overText: '本周放纵餐已经 ' + c0 + ' 次（上限 ' + l0 + ' 次）～ 把省下的差额先转存进小金库吧，先存后花。'
+    });
+    return;
+  }
+  if(act === 'fund-add'){ openFundForm(null); return; }
+  if(act === 'fund-edit'){ openFundForm(el.dataset.id); return; }
+  if(act === 'fund-cancel'){ closeFundForm(); return; }
+  if(act === 'fund-save'){ saveFund(); return; }
+  if(act === 'fund-delete'){ deleteFund(); return; }
+  if(act === 'fund-preset'){ $('#fundName').value = el.dataset.name; renderFundPresets(el.dataset.name); return; }
+  if(act === 'fund-deposit'){ openLedgerSheet({ fundId: el.dataset.id, kind: 'manual' }); return; }
+  if(act === 'ledger-open'){ openLedgerSheet({ kind: 'manual' }); return; }
+  if(act === 'ledger-close'){ closeLedgerSheet(); return; }
+  if(act === 'ledger-fund'){ if(ledgerCtx){ ledgerCtx.fundId = el.dataset.id; renderLedgerFunds(); } return; }
+  if(act === 'ledger-quick'){ ledgerQuick(el.dataset.quick); return; }
+  if(act === 'ledger-save'){ saveLedger(); return; }
+  if(act === 'rv-prev'){
+    reviewWeek = wkISO(wkAddDays(wkParse(reviewWeek || currentWeekStart()), -7));
+    renderFkReview();
+    return;
+  }
+  if(act === 'rv-next'){
+    var nw = wkISO(wkAddDays(wkParse(reviewWeek || currentWeekStart()), 7));
+    if(nw <= currentWeekStart()){ reviewWeek = nw; renderFkReview(); }
+    return;
+  }
+  if(act === 'rv-export'){ rvOpenExport(); return; }
   if(act === 'wk-open-day'){
     var goDate = el.dataset.date;
     wkClose();
@@ -3050,6 +4382,12 @@ document.addEventListener('click', function(e){
     return;
   }
 
+  if(act === 'w-chart'){
+    weightChartMode = (el.dataset.mode === 'weekly') ? 'weekly' : 'daily';
+    renderWeight();
+    return;
+  }
+
   if(act === 'goal-edit'){
     goalOpen = !goalOpen;
     if(goalOpen) focusTarget = { type:'goal' };
@@ -3093,6 +4431,14 @@ document.addEventListener('input', function(e){
   }
   if(el.classList && el.classList.contains('add-input')){
     addDraft[el.dataset.slot] = el.value;
+    return;
+  }
+  if(el.id === 'rvNote'){
+    var rv = reviewOf(reviewWeek || currentWeekStart(), true);
+    rv.note = String(el.value || '').slice(0, 200);
+    var av = weightWeekAvg(rv.weekStart);
+    if(av != null) rv.weightWeWeeklyAvg = av;
+    saveSoon();
   }
 });
 
@@ -3155,6 +4501,7 @@ if(fileInput){
 /* 启动 */
 wkInit();
 renderAll();
+maybeSundayPing();
 
 })();
 </script>
