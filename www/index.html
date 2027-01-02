@@ -375,6 +375,7 @@ body.wk-open{padding:0}
 .wk-foods li.wk-ex{color:#A4623E}
 .wk-foods li.wk-ex::before{background:#E08A6A}
 .wk-extag{font-style:normal;font-size:9.5px;font-weight:800;color:#C4694A;background:#FFF0EA;border:1px solid #F6D3C4;border-radius:999px;padding:0 4px;margin-right:4px;line-height:1.55;vertical-align:1px}
+.wk-oktag{font-style:normal;font-size:9.5px;font-weight:800;color:#4E8F60;background:#E9F4E5;border:1px solid #CDE5C8;border-radius:999px;padding:0 4px;margin-right:4px;line-height:1.55;vertical-align:1px}
 .wk-cell.is-free{background:linear-gradient(160deg,#FFF5DC,#FFE9C2);border:1.6px dashed #E8C377}
 .wk-freebox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:110px;color:#8A5A16;pointer-events:none}
 .wk-freebox .wk-free-star{color:var(--wk-gold);display:grid;margin-bottom:2px}
@@ -432,6 +433,9 @@ body.wk-open{padding:0}
 
 /* ---------- 小金库 & 每周复盘 ---------- */
 .wk-bar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wk-bar-right .view-switch{margin-left:0;background:#FFF7E8;border-color:#F0E2CA}
+.wk-bar-right .view-switch button{font-size:11.5px;padding:5px 12px;color:#A48B63}
+.wk-bar-right .view-switch button.on{color:#3F7E52}
 .wk-limit{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#8D7E6B;background:#FFF7E8;border:1.5px solid #F0E2CA;border-radius:999px;padding:3px 8px}
 .wk-limit b{min-width:16px;text-align:center;font-size:13px;font-weight:900;color:#B07C16;line-height:1}
 .wk-limit-btn{width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid #EBDCC4;color:#A48B63;font-size:15px;font-weight:900;line-height:1;display:grid;place-items:center}
@@ -787,7 +791,7 @@ body.wk-open{padding:0}
       <button class="upd-btn" id="updBtn" data-act="update" aria-label="检查更新">
         <span class="upd-ic"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#ic-refresh"/></svg></span>
         <span class="upd-label">检查更新</span>
-        <span class="upd-ver">v1.7.0</span>
+        <span class="upd-ver">v1.7.1</span>
       </button>
     </div>
     <div class="foot-actions">
@@ -839,6 +843,10 @@ body.wk-open{padding:0}
         <button type="button" class="wk-nav-btn" data-act="wk-next" aria-label="下一周">›</button>
       </div>
       <div class="wk-bar-right">
+        <div class="view-switch" role="group" aria-label="切换计划与实际">
+          <button type="button" class="on" data-act="wk-mode-plan" aria-pressed="true">计划</button>
+          <button type="button" data-act="wk-mode-actual" aria-pressed="false">实际</button>
+        </div>
         <div class="wk-limit" role="group" aria-label="每周放纵餐上限">
           <span>每周上限</span>
           <button type="button" class="wk-limit-btn" data-act="wk-limit-dec" aria-label="减少每周放纵餐上限">−</button>
@@ -857,6 +865,7 @@ body.wk-open{padding:0}
 
   <footer class="wk-foot">
     <p class="wk-legend"><span class="star">★</span> 点每一餐右上角的星星，就能把那一餐设成放纵餐；有放纵餐的那天会标成「放纵日」，那一餐不用吃规划内饮食。点格子可以修改规划内 / 规划外饮食；点左边的日期可以跳到那天的日计划。早餐、午餐、晚餐都在半饿不饿的时候吃，垫一垫不容易饿过头。</p>
+    <p class="wk-legend">上方「计划 / 实际」可随时切换：<b>计划</b>看打算吃的规划内饮食；<b>实际</b>看真正吃掉的——已打勾的规划内，加上全部规划外，一眼就能看出计划里哪些还没吃。</p>
     <p class="wk-sub">周计划和日计划共用一份数据，改一边另一边同步 · 自动保存在这台设备上 · 导出图片可直接发到家庭群</p>
   </footer>
 </div>
@@ -1046,7 +1055,7 @@ body.wk-open{padding:0}
 
 /* ================= 常量 ================= */
 var LS_KEY = 'haohao-eat-v1';
-var APP_VERSION = '1.7.0';
+var APP_VERSION = '1.7.1';
 var GITHUB_REPO = 'mzyxzj/haohao-eat';
 
 var MEAL_NOTE = '半饿不饿的时候吃';
@@ -2485,6 +2494,7 @@ document.addEventListener('visibilitychange', function(){
 
 /* ================= 一周家庭饮食计划 · 界面与逻辑 ================= */
 var wkEditCtx = null;
+var wkMode = 'plan'; // 'plan' | 'actual'
 var wkExportUrl = null, wkPosterB64 = '', wkPosterBlob = null, wkPosterName = '', imgExportPlugin = null, wkExportBusy = false;
 
 function wkStarSvg(size){
@@ -2550,9 +2560,30 @@ function wkFitTitle(){
   el.style.fontSize = s + 'px';
 }
 
+function wkCellItems(dk, meal){
+  var arr = (state.plans[dk] && state.plans[dk][meal]) || [];
+  if(wkMode === 'plan'){
+    return arr.filter(function(it){ return itemKind(it) === 'plan'; });
+  }
+  // 实际：吃掉的规划内 + 全部规划外
+  return arr.filter(function(it){
+    return itemKind(it) === 'extra' || (it && it.status === 'done');
+  });
+}
+
+function wkSyncModeBtns(){
+  var btns = document.querySelectorAll('[data-act^="wk-mode-"]');
+  for(var i = 0; i < btns.length; i++){
+    var on = btns[i].dataset.act === ('wk-mode-' + wkMode);
+    btns[i].classList.toggle('on', on);
+    btns[i].setAttribute('aria-pressed', String(on));
+  }
+}
+
 function wkRenderBoard(){
   var board = $('#wkBoard');
   if(!board) return;
+  wkSyncModeBtns();
   var w = state.weekly;
   var start = wkParse(w.weekStart);
   var html = '<div class="wk-row"><div class="wk-corner">WEEK</div>';
@@ -2577,8 +2608,8 @@ function wkRenderBoard(){
 
     WK_MEALS.forEach(function(m){
       var fr = wkIsFree(day.key, m.key);
-      var items = (state.plans[dk] && state.plans[dk][m.key]) || [];
-      var aria = day.name + ' ' + m.name + ' 规划内、规划外饮食，点击编辑';
+      var items = wkCellItems(dk, m.key);
+      var aria = day.name + ' ' + m.name + (wkMode === 'plan' ? ' 计划饮食，点击编辑' : ' 实际饮食，点击编辑');
       html += '<div class="wk-cell' + (fr ? ' is-free' : '') + '" data-act="wk-edit" data-day="' + day.key + '" data-meal="' + m.key + '" style="--dot:' + m.color + '" tabindex="0" role="button" aria-label="' + aria + '">'
         + '<button type="button" class="wk-star' + (fr ? ' on' : '') + '" data-act="wk-star" data-day="' + day.key + '" data-meal="' + m.key + '" aria-pressed="' + (fr ? 'true' : 'false') + '" aria-label="把' + day.name + m.name + '设为放纵餐" title="' + (fr ? '取消放纵餐' : '设为放纵餐') + '">' + wkStarSvg(18) + '</button>';
       if(fr){
@@ -2589,7 +2620,11 @@ function wkRenderBoard(){
           + '<em>想吃什么，开心就好～</em>'
           + '</div>';
       } else if(!items.length){
-        html += '<ul class="wk-foods"><li class="empty">还没写，点一下添加～</li></ul>';
+        var allArr = (state.plans[dk] && state.plans[dk][m.key]) || [];
+        var emptyTxt = (wkMode === 'actual')
+          ? (allArr.length ? '这顿计划了，还没吃～' : '还没吃，点一下记一笔～')
+          : (allArr.length ? '只有规划外饮食，点一下查看～' : '还没写，点一下添加～');
+        html += '<ul class="wk-foods"><li class="empty">' + emptyTxt + '</li></ul>';
       } else {
         var maxShow = 7;
         var shownItems = items.slice(0, maxShow);
@@ -2597,7 +2632,8 @@ function wkRenderBoard(){
         html += '<ul class="wk-foods' + (items.length >= 5 ? ' tight' : '') + '">'
           + shownItems.map(function(it){
               var ex = itemKind(it) === 'extra';
-              return '<li' + (ex ? ' class="wk-ex"' : '') + '>' + (ex ? '<i class="wk-extag">规划外</i>' : '') + esc(it.text) + '</li>';
+              var ok = !ex && wkMode === 'actual';
+              return '<li' + (ex ? ' class="wk-ex"' : '') + '>' + (ex ? '<i class="wk-extag">规划外</i>' : (ok ? '<i class="wk-oktag">已吃</i>' : '')) + esc(it.text) + '</li>';
             }).join('')
           + (moreNum > 0 ? '<li class="wk-more">还有 ' + moreNum + ' 样…</li>' : '')
           + '</ul>';
@@ -2956,7 +2992,7 @@ function wkDrawPoster(scale){
   c.textAlign = 'left';
   wkSetFont(c, 12.5, 800);
   c.fillStyle = WK_C.green;
-  c.fillText('WEEKLY FAMILY MEAL PLAN  ·  一周家庭饮食计划', WK_PAD, 54);
+  c.fillText('WEEKLY FAMILY MEAL PLAN  ·  一周家庭饮食计划' + (wkMode === 'actual' ? '（实际）' : ''), WK_PAD, 54);
 
   /* 标题 */
   var title = (w.title || '').trim() || '我家的一周基础饮食计划';
@@ -3096,8 +3132,9 @@ function wkDrawPoster(scale){
     WK_MEALS.forEach(function(m, mi){
       var x = WK_PAD + WK_COL_X[mi];
       var fr = wkIsFree(day.key, m.key);
-      var items = ((state.plans[dk] && state.plans[dk][m.key]) || []).map(function(it){
-        return (itemKind(it) === 'extra' ? '＋' : '') + it.text;
+      var items = wkCellItems(dk, m.key).map(function(it){
+        var ex = itemKind(it) === 'extra';
+        return (ex ? '＋' : (wkMode === 'actual' ? '√ ' : '')) + it.text;
       });
 
       c.save();
@@ -3141,7 +3178,11 @@ function wkDrawPoster(scale){
       } else if(!items.length){
         c.textAlign = 'center';
         wkSetFont(c, 13, 600); c.fillStyle = '#C0B3A0';
-        c.fillText('还没写，点一下添加～', x + WK_MEAL_COL_W / 2, rowY + 82);
+        var rawArr = (state.plans[dk] && state.plans[dk][m.key]) || [];
+        var exTxt = (wkMode === 'actual')
+          ? (rawArr.length ? '这顿计划了，还没吃～' : '还没吃～')
+          : (rawArr.length ? '只有规划外饮食' : '还没写，点一下添加～');
+        c.fillText(exTxt, x + WK_MEAL_COL_W / 2, rowY + 82);
         c.textAlign = 'left';
       } else {
         var lines = items;
@@ -3182,7 +3223,7 @@ function wkDrawPoster(scale){
 function wkExportName(){
   var start = wkParse(state.weekly.weekStart);
   var end = wkAddDays(start, 6);
-  return '一周家庭饮食计划-' + wkFmtMD(start, '.') + '-' + wkFmtMD(end, '.') + '.png';
+  return '一周家庭饮食计划' + (wkMode === 'actual' ? '-实际' : '') + '-' + wkFmtMD(start, '.') + '-' + wkFmtMD(end, '.') + '.png';
 }
 
 function wkGetImagePlugin(){
@@ -4190,6 +4231,12 @@ document.addEventListener('click', function(e){
   if(act === 'open-weekly' || act === 'view-week'){ wkOpen(false, true); return; }
   if(act === 'view-funds'){ fkOpen(false); return; }
   if(act === 'close-weekly' || act === 'view-day'){ backToDay(); return; }
+  if(act === 'wk-mode-plan' || act === 'wk-mode-actual'){
+    wkMode = (act === 'wk-mode-plan') ? 'plan' : 'actual';
+    wkSyncModeBtns();
+    wkRenderBoard();
+    return;
+  }
   if(act === 'wk-limit-dec' || act === 'wk-limit-inc'){
     var curL = state.weekly.freeLimit || 1;
     var nextL = (act === 'wk-limit-inc') ? Math.min(7, curL + 1) : Math.max(1, curL - 1);
